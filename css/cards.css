@@ -1,0 +1,88 @@
+/* ==== Card look: readable labels, soft gradient cards, calmer calendar ====
+   Loaded after header.css, so it only overrides; no markup or JS changes.
+   - Both themes: readable small labels, new calendar palette.
+   - Dark theme only: soft gradient cards, hairline borders, corner glow (:after), ambient page light.
+   Light theme keeps its own look. */
+
+/* 1. Readable small labels (were 9-10px) */
+.metric-label{font-size:11.5px;font-weight:600;letter-spacing:.5px;line-height:1.35;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
+.metric-foot,.ts,.split span{font-size:11.5px}
+.tile-h{font-size:11.5px;font-weight:600;letter-spacing:.45px;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
+.mi,.ti{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--teal) 16%,transparent)}
+[data-theme=dark] .mi,[data-theme=dark] .ti{color:#a99dff}
+
+/* 2. Cards, both themes: gradient body, hairline border, soft shadow, glow disc in the corner (:after) */
+[data-theme=dark]{--cardsh:0 18px 48px #0000004d;--cardline:color-mix(in srgb,#fff 7%,transparent);--glow:14%}
+[data-theme=light]{--cardsh:0 14px 40px #2548cf14,0 1px 2px #2548cf0d;--cardline:#e1e7f5;--glow:9%}
+[data-theme=dark] body{background:radial-gradient(circle at 70% -20%,color-mix(in srgb,var(--teal2) 22%,transparent) 0,transparent 38%) fixed,var(--bg)}
+[data-theme=light] body{background:radial-gradient(circle at 70% -20%,color-mix(in srgb,var(--teal) 13%,transparent) 0,transparent 38%) fixed,var(--bg)}
+[data-theme=dark] .metric,[data-theme=dark] .panel,[data-theme=dark] .tile{background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 90%,transparent),color-mix(in srgb,var(--panel) 96%,transparent))}
+[data-theme=light] .metric,[data-theme=light] .panel,[data-theme=light] .tile{background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--teal) 4%,#fff))}
+[data-theme] .metric,[data-theme] .panel,[data-theme] .tile{border-color:var(--cardline);box-shadow:var(--cardsh)}
+.metric,.tile{position:relative;overflow:hidden;isolation:isolate}
+.metric:after,.tile:after{content:"";position:absolute;z-index:-1;width:110px;height:110px;border-radius:50%;right:-52px;top:-62px;background:color-mix(in srgb,var(--teal) var(--glow,12%),transparent);pointer-events:none}
+html[dir=rtl] .metric:after,html[dir=rtl] .tile:after{right:auto;left:-52px}
+.stat-box{border:1px solid var(--cardline);border-radius:10px}
+[data-theme=dark] .stat-box{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
+
+/* 3. Monthly calendar: tinted gradients instead of flat fills, soft borders, accent bar, bigger numbers */
+.cal-h{font-size:11px;font-weight:600;letter-spacing:.6px;padding:2px 6px}
+.cal-sum{font-size:13px}.cal-sum b{font-weight:700}
+.cal-d{border-radius:9px;border-color:color-mix(in srgb,var(--text) 8%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--text) 4%,transparent),color-mix(in srgb,var(--text) 1%,transparent)),var(--field)}
+.cal-d.we:not(.has){background:color-mix(in srgb,var(--field) 55%,var(--bg));border-color:color-mix(in srgb,var(--text) 5%,transparent)}
+.cal-d .dn{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--text) 72%,transparent);opacity:1}
+.cal-d b{font-weight:700;letter-spacing:-.2px}
+.cal-d small{font-size:11px;color:color-mix(in srgb,var(--text) 62%,transparent)}
+.cal-d.up,.cal-d.down{--k:var(--green);background:linear-gradient(150deg,color-mix(in srgb,var(--k) calc(var(--a,.15)*100% + 4%),transparent),color-mix(in srgb,var(--k) calc(var(--a,.15)*25%),transparent) 85%),var(--field);border-color:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--k) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
+.cal-d.down{--k:var(--pink)}
+.cal-d.up:hover,.cal-d.up:focus-visible,.cal-d.down:hover,.cal-d.down:focus-visible{border-color:color-mix(in srgb,var(--k) 60%,transparent);box-shadow:inset 3px 0 0 var(--k),0 10px 26px color-mix(in srgb,var(--k) 20%,transparent)}
+.cal-wk{border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:12px;background:color-mix(in srgb,var(--text) 3%,transparent);font-weight:700}
+.cal-wk:not(.positive):not(.negative){background:none;border-color:transparent}
+.cal-wk.positive,.cal-wk.negative{--k:var(--green);background:linear-gradient(150deg,color-mix(in srgb,var(--k) 14%,transparent),color-mix(in srgb,var(--k) 3%,transparent)),var(--field);border-color:color-mix(in srgb,var(--k) 26%,transparent)}
+.cal-wk.negative{--k:var(--pink)}
+/* sizes only on desktop: the phone layout (<=760px) in components.css stays compact */
+@media(min-width:761px){
+  .cal-grid{gap:8px}
+  .cal-d{min-height:80px;padding:9px 11px;gap:3px;border-radius:12px}
+  .cal-d b{font-size:14px}
+  .cal-wk{font-size:13px}
+}
+/* phone: let the compact amount use the whole cell so it is not clipped (was cut at ~390px) */
+@media(max-width:760px){
+  .cal-grid{padding-inline:6px;gap:3px}
+  .cal-d{padding:4px 2px;align-items:stretch}
+  .cal-d .dn{font-size:11px;text-align:center}
+  .cal-d b{font-size:9.5px;letter-spacing:-.3px;text-align:center}
+}
+
+/* 4. Trade table: 10px was hard to read */
+.trade-table{font-size:11px}.trade-table th{font-size:10px;letter-spacing:.3px}.trade-table th,.trade-table td{padding-inline:4px;text-align:center}
+
+/* 5. Persian / RTL */
+/* numbers keep their own order: "-$187.85", not "$187.85-" */
+html[dir=rtl] :is(.metric-value,.tv,.profit,.stat-box b,.ac-fact b){direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir=rtl] .split .r,html[dir=rtl] .split .r .tv{text-align:left}
+/* helper lines mix English + Persian: each line takes the direction of its first letter */
+html[dir=rtl] :is(.metric-foot,.ts){unicode-bidi:plaintext;text-align:right}
+/* directional icons mirror (the svg has no data-icon, its <i> wrapper does) */
+html[dir=rtl] :is(i[data-icon=arrow-left],i[data-icon=arrow-right],i[data-icon=chevron-left],i[data-icon=chevron-right])>svg,html[dir=rtl] :is(#calPrev,#calNext) .i{transform:scaleX(-1)}
+html[dir=rtl] .lb-nav i[data-icon]>svg{transform:none}
+html[dir=rtl] .legend span{unicode-bidi:plaintext}
+
+/* light theme scrollbars: the page scrollbar belongs to <html>, which the old "[data-theme=light] *" rules never matched */
+html[data-theme=light],html[data-theme=light] *:not(.table-wrap){scrollbar-color:#bcc3ea #eef1fc}
+html[data-theme=light]::-webkit-scrollbar-track,html[data-theme=light]::-webkit-scrollbar-corner,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-track,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-corner{background:#eef1fc}
+html[data-theme=light]::-webkit-scrollbar-thumb,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}
+html[data-theme=light]::-webkit-scrollbar-thumb:hover,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-thumb:hover{background:#7b6cf0}
+html[data-theme=light] .table-wrap:hover{scrollbar-color:#bcc3ea #eef1fc}
+html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}
+html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-track,html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-corner{background:#eef1fc}
+@media(hover:none){html[data-theme=light] .table-wrap{scrollbar-color:#bcc3ea #eef1fc}html[data-theme=light] .table-wrap::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}}
+
+/* header sync button icons follow the theme (cloud + chevron); amber / rose still mean "unsaved" / "failed" */
+html[data-theme=dark] .top .btn.sync .i{color:#cfc8ff}
+html[data-theme=dark] .top .btn.sync.dirty .i:first-child{color:#ffd37a}
+html[data-theme=dark] .top .btn.sync.err .i:first-child{color:#ff9db4}
+html[data-theme=light] .top .btn.sync .i{color:#5b45d6}
+html[data-theme=light] .top .btn.sync.dirty .i:first-child{color:#b7791f}
+html[data-theme=light] .top .btn.sync.err .i:first-child{color:#d63a63}

@@ -1,0 +1,11 @@
+name = "rev"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_CLIENT_ID = "Ov23lirlyIdwc8WQ4V0O"
+ALLOWED_ORIGIN = "https://reevetra.github.io"
+# for local testing: "https://reevetra.github.io,http://localhost:8000"
+
+# Secret (never put it in this file):
+#   npx wrangler secret put GITHUB_CLIENT_SECRET

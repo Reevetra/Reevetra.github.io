@@ -1,0 +1,186 @@
+/* header + main menu, kbd inside buttons, RTL (Persian), compact header, light-theme header */
+
+/* ---- kbd inside a button (was dark text on a dark chip next to Save) ---- */
+.btn kbd,.btn.primary kbd{background:#ffffff26;border-color:#ffffff59;color:inherit;margin-inline-start:6px}
+
+/* ---- header ---- */
+.top .actions{gap:8px;flex-wrap:nowrap}
+.top .brand .sub{opacity:.85}
+.top .btn.save-btn{background:#fff;color:#2548cf;border-color:#fff;font-weight:600}
+.top .btn.save-btn:hover{background:#eef2ff}
+.top .btn.save-btn.dirty{box-shadow:0 0 0 3px #ffd37a66}
+.top .btn.menu-btn{padding-inline:14px}
+.top .btn.menu-btn[aria-expanded=true]{background:#ffffff40;border-color:#fff}
+.top .btn.sync .lbl{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- main menu ---- */
+.main-menu{min-width:340px;max-height:calc(100vh - 110px);overflow:auto;padding:8px 8px 10px}
+.main-menu .mn-h{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 11px 5px}
+.main-menu .mn-h:first-child{padding-top:6px}
+.main-menu>button,.main-menu>a.mn-item{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:10px 11px;color:var(--text);text-decoration:none;cursor:pointer}
+.main-menu>button:hover,.main-menu>a.mn-item:hover{background:var(--panel2)}
+.main-menu .i{flex:none;color:var(--teal)}
+.main-menu b{display:block;font-weight:600;font-size:12px}
+.main-menu small{display:block;color:var(--muted);font-size:10px;margin-top:1px;line-height:1.4}
+.mn-row{display:flex;gap:12px;align-items:center;padding:8px 11px}
+.mn-row>span{flex:1;min-width:0}
+.lang-seg button{padding:6px 12px;font-size:11px}
+.lang-seg button.on{background:var(--teal2);color:#fff}
+.mn-back{display:none}
+
+/* ---- phone: labelled controls + bottom sheet menu ---- */
+@media(max-width:760px){
+  .top{flex-wrap:wrap;row-gap:12px}
+  .top .brand{flex:1 1 100%}
+  .top .actions{flex:1 1 100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  .top .actions .btn,.top .actions .dd .btn{width:100%;height:42px;padding:0 14px;font-size:12px}
+  .top .actions .dd{min-width:0}
+  .top .lbl{display:inline}
+  .top .btn .i-chev{display:inline-flex}
+  .top .btn.sync .lbl{max-width:none;flex:1;text-align:start}
+  .top .btn.sync{justify-content:flex-start}
+  .top .btn.sync .i-chev{margin-inline-start:auto}
+  .mn-back{display:block;position:fixed;inset:0;background:rgba(3,6,20,.62);backdrop-filter:blur(2px);z-index:29}
+  .mn-back.hidden{display:none}
+  body.menu-open{overflow:hidden}
+  .top .main-menu{position:fixed;left:0;right:0;top:auto;bottom:0;min-width:0;max-height:84vh;border-radius:22px 22px 0 0;padding:20px 12px calc(16px + env(safe-area-inset-bottom));z-index:31;box-shadow:0 -18px 50px #0008}
+  .top .main-menu:before{content:"";position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:var(--border)}
+  .main-menu>button,.main-menu>a.mn-item{padding:13px 12px}
+  .main-menu b{font-size:13px}.main-menu small{font-size:11px}
+  .top .sync-menu{position:absolute;left:0;right:0;min-width:0}
+}
+
+/* ---- theme + language live on the header itself (icon-only theme button, compact language switch) ---- */
+.top .hd-prefs{display:flex;align-items:center;gap:6px;flex:none}
+.top .actions .hd-prefs .btn.hd-ic{width:36px;height:36px;padding:0;flex:none;justify-content:center}
+.top .hd-lang{background:#ffffff22;border-color:#ffffff40;padding:2px;gap:0;border-radius:999px;height:36px;align-items:center}
+.top .hd-lang button{color:#fff;opacity:.8;height:30px;min-width:34px;padding:0 9px;border-radius:999px;font-size:11px}
+.top .hd-lang button:hover{opacity:1}
+.top .hd-lang button.on{background:#fff;color:#2548cf;opacity:1}
+@media(max-width:760px){
+  .top .hd-prefs{position:absolute;top:16px;inset-inline-end:14px;z-index:2}
+  .top .brand{padding-inline-end:118px}
+}
+/* delete-journal entry in the menu */
+.main-menu>button.mn-danger .i,.main-menu>button.mn-danger b{color:var(--pink)}
+.main-menu>button.mn-danger:hover{background:rgba(233,96,124,.12)}
+
+/* ---- Persian / RTL ---- */
+html[lang=fa] *{letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] .dd-menu{right:auto;left:0}
+html[dir=rtl] .dd-menu button,html[dir=rtl] .main-menu>a.mn-item{text-align:right}
+html[dir=rtl] .table-wrap,html[dir=rtl] .trade-table,html[dir=rtl] .cal-grid,html[dir=rtl] svg,html[dir=rtl] .chart-wrap,html[dir=rtl] .res-row dd,html[dir=rtl] .money,html[dir=rtl] kbd{direction:ltr}
+html[dir=rtl] .editor-body,html[dir=rtl] .field{text-align:start}
+html[dir=rtl] #jAcct{margin-left:0;margin-right:4px}
+html[dir=rtl] .i[data-icon^=arrow-],html[dir=rtl] .btn .i-chev{transform:scaleX(1)}
+html[dir=rtl] .btn>.i[data-icon=arrow-right],html[dir=rtl] .btn>.i[data-icon=arrow-left]{transform:scaleX(-1)}
+@media(max-width:760px){html[dir=rtl] .top .sync-menu,html[dir=rtl] .top .main-menu{left:0;right:0}}
+
+/* ---- sticky header that eases into a compact dark bar when you scroll ---- */
+.top{position:sticky;top:0;z-index:30;border:1px solid transparent;--ease:cubic-bezier(.22,.8,.24,1);
+  transition:height .42s var(--ease),margin .42s var(--ease),padding .42s var(--ease),top .42s var(--ease),border-radius .42s var(--ease),box-shadow .42s ease,border-color .42s ease}   /* z-index above the dimmed menu backdrop (29) so the menus inside stay on top */
+.top::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#0f1438;opacity:0;z-index:-1;pointer-events:none;transition:opacity .42s ease}   /* dark layer that fades in over the gradient */
+.top.anim{overflow:hidden}
+.top .logo{transition:width .42s var(--ease),height .42s var(--ease)}
+.top strong{transition:font-size .42s var(--ease)}
+.top .brand .sub{overflow:hidden;max-height:2.8em;transition:max-height .42s var(--ease),opacity .3s ease}
+.top .btn,.top .hd-lang{transition:background-color .35s ease,border-color .35s ease,height .42s var(--ease),color .35s ease}
+/* compact bar - desktop: dark bar, light-blue hairline, dark buttons, white Save */
+.top.compact{top:10px;margin-inline:0;padding:8px 12px;border-radius:10px;border-color:#3a3f80;box-shadow:0 10px 28px #000a}
+.top.compact::before{opacity:1}
+.top.compact .logo{width:32px;height:32px}
+.top.compact strong{font-size:14px}
+.top.compact .brand .sub{max-height:0;opacity:0}
+.top.compact .btn{height:33px;background:#141944;border-color:#333873;color:#fff}
+.top.compact .btn:hover{background:#1b2157;border-color:#4a50a0}
+.top.compact .btn.menu-btn[aria-expanded=true]{background:#262c6b;border-color:#6a70c8}
+.top.compact .btn.save-btn{background:#fff;color:#2548cf;border-color:#fff}
+.top.compact .btn.save-btn:hover{background:#eef2ff}
+.top.compact .actions .hd-prefs .btn.hd-ic{width:33px;height:33px}
+.top.compact .hd-lang{height:33px;background:#141944;border-color:#333873}
+.top.compact .hd-lang button{height:27px}
+.top.compact .hd-lang button.on{background:#fff;color:#2548cf}
+.top.measure,.top.measure *,.top.measure *::before{transition:none!important}
+/* compact bar - phone: one row, Save/Menu dark with an outline */
+@media(max-width:760px){
+  .top.compact{top:8px;flex-wrap:nowrap;row-gap:0;gap:8px;padding:5px 8px;border-radius:8px}
+  .top.compact .brand{flex:1 1 auto;min-width:0;padding-inline-end:0}
+  .top.compact .brand>div:last-child{min-width:0}
+  .top.compact strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;letter-spacing:.2px}
+  .top.compact .logo{position:relative;width:31px;height:31px;margin-inline-end:14px}
+  .top.compact .logo::after{content:"";position:absolute;inset-inline-end:-8px;top:18%;height:64%;width:1px;background:#ffffff33}
+  .top.compact .actions{flex:none;width:auto;display:flex;align-items:center;gap:6px}
+  .top.compact .hd-prefs{position:static;gap:6px}
+  .top.compact #syncDD{display:none}
+  .top.compact .lbl,.top.compact .btn .i-chev{display:none}
+  .top.compact .actions .btn,.top.compact .actions .dd .btn,.top.compact .actions .hd-prefs .btn.hd-ic{width:34px;height:34px;padding:0;justify-content:center;flex:none}
+  .top.compact .hd-lang{height:34px}
+  .top.compact .actions .dd{flex:none;min-width:0}
+  .top.compact .actions .save-btn{background:#141944;color:#fff;border-color:#3a3f80}
+  .top.compact .actions .save-btn:hover{background:#1b2157}
+  .top.compact .actions .save-btn.dirty{background:#fff;color:#2548cf;border-color:#fff}
+}
+@media(max-width:760px) and (min-width:470px){
+  .top.compact .actions .save-btn,.top.compact .actions .dd .menu-btn{width:auto;padding:0 12px}
+  .top.compact .save-btn .lbl,.top.compact .menu-btn .lbl{display:inline}
+}
+@media(max-width:430px){.top.compact{gap:6px;padding-inline:8px}.top.compact .logo{margin-inline-end:10px}.top.compact .logo::after{inset-inline-end:-6px}.top.compact .actions,.top.compact .hd-prefs{gap:5px}.top.compact .hd-lang button:not(.on){display:none}.top.compact .hd-lang button.on{min-width:38px}}   /* narrow phones: only the current language, tap to switch */
+/* menus open with a quick fade/slide (the phone menu slides up like a sheet) */
+@keyframes ddIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes backIn{from{opacity:0}to{opacity:1}}
+.dd-menu:not(.hidden){animation:ddIn .16s var(--ease,cubic-bezier(.22,.8,.24,1));transform-origin:top right}
+html[dir=rtl] .dd-menu:not(.hidden){transform-origin:top left}
+.mn-back:not(.hidden){animation:backIn .18s ease}
+@media(max-width:760px){.top .main-menu:not(.hidden){animation:sheetIn .24s var(--ease,cubic-bezier(.22,.8,.24,1));transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.top,.top *,.top::before,.dd-menu,.mn-back{transition:none!important;animation:none!important}}
+
+/* ---- LIGHT theme header + menu (white bar, pale-blue accents) ----
+   Dark theme is untouched: everything below is scoped to [data-theme=light]. Keep it last so it wins. */
+[data-theme=light]{--bg:#f3f6fd;--panel2:#f4f6fd;--border:#e1e7f5;--text:#161d45;--muted:#6a7494;--lt-blue:#2548cf;--lt-soft:#eef2ff;--lt-line:#dfe6f5;--lt-ink:#1a2150}
+[data-theme=light] .top{background:#fff;color:var(--lt-ink);border:1px solid var(--lt-line);border-radius:18px;margin:0 0 16px;box-shadow:0 6px 24px #2548cf14,0 1px 2px #2548cf0d}
+[data-theme=light] .top::before{background:#fff}
+[data-theme=light] .top strong{color:var(--lt-ink)}
+[data-theme=light] .top .sub,[data-theme=light] .top .save-state,[data-theme=light] .top .brand .sub{color:var(--muted);opacity:1}
+[data-theme=light] .top .logo{background:var(--lt-soft);color:#2f62f2;border:1px solid #d5defa;border-radius:12px}
+[data-theme=light] .top .btn{background:#fff;border-color:var(--lt-line);color:#25305c;box-shadow:0 1px 2px #2548cf0d}
+[data-theme=light] .top .btn:hover{background:#f3f6ff;border-color:#b9c6ee}
+[data-theme=light] .top .btn.save-btn{background:#fff;color:var(--lt-blue);border-color:var(--lt-line);font-weight:600}
+[data-theme=light] .top .btn.save-btn:hover{background:var(--lt-soft);border-color:#b9c6ee}
+[data-theme=light] .top .btn.save-btn.dirty{background:var(--lt-blue);color:#fff;border-color:var(--lt-blue);box-shadow:0 0 0 3px #ffd37a99}
+[data-theme=light] .top .btn.save-btn.dirty:hover{background:#1d3bb0}
+[data-theme=light] .top .btn.menu-btn[aria-expanded=true]{background:var(--lt-soft);border-color:#8fa6f0;color:var(--lt-blue)}
+[data-theme=light] .top .actions .hd-prefs .btn.hd-ic{border-radius:50%;background:var(--lt-soft);border-color:transparent;color:var(--lt-blue)}
+[data-theme=light] .top .actions .hd-prefs .btn.hd-ic:hover{background:#e1e8ff;border-color:#b9c6ee}
+[data-theme=light] .top .hd-lang{background:#fff;border-color:var(--lt-line)}
+[data-theme=light] .top .hd-lang button{color:#25305c;opacity:.85}
+[data-theme=light] .top .hd-lang button.on{background:var(--lt-blue);color:#fff;opacity:1}
+[data-theme=light] .btn kbd,[data-theme=light] .btn.primary kbd{background:var(--lt-soft);border-color:#d5defa;color:var(--lt-blue)}
+/* compact (scrolled) bar: same white look, a little more shadow so it floats */
+[data-theme=light] .top.compact{border-radius:10px;border-color:var(--lt-line);box-shadow:0 10px 28px #2548cf26}
+[data-theme=light] .top.compact .btn{background:#fff;border-color:var(--lt-line);color:#25305c}
+[data-theme=light] .top.compact .btn:hover{background:#f3f6ff;border-color:#b9c6ee}
+[data-theme=light] .top.compact .btn.save-btn{background:#fff;color:var(--lt-blue);border-color:var(--lt-line)}
+[data-theme=light] .top.compact .btn.save-btn:hover{background:var(--lt-soft)}
+[data-theme=light] .top.compact .btn.menu-btn[aria-expanded=true]{background:var(--lt-soft);border-color:#8fa6f0}
+[data-theme=light] .top.compact .hd-lang{background:#fff;border-color:var(--lt-line)}
+[data-theme=light] .top.compact .hd-lang button.on{background:var(--lt-blue);color:#fff}
+[data-theme=light] .top.compact .actions .hd-prefs .btn.hd-ic{background:var(--lt-soft);border-color:transparent}
+[data-theme=light] .top.compact .logo::after{background:var(--lt-line)}
+@media(max-width:760px){
+  [data-theme=light] .top{border-radius:16px;margin:0 0 12px}
+  [data-theme=light] .top.compact{border-radius:8px}
+  [data-theme=light] .top.compact .actions .save-btn{background:#fff;color:var(--lt-blue);border-color:var(--lt-line)}
+  [data-theme=light] .top.compact .actions .save-btn:hover{background:var(--lt-soft)}
+  [data-theme=light] .top.compact .actions .save-btn.dirty{background:var(--lt-blue);color:#fff;border-color:var(--lt-blue)}
+}
+/* dropdown menus (Menu, sync) in light */
+[data-theme=light] .dd-menu{background:#fff;border-color:var(--lt-line);box-shadow:0 18px 50px #2548cf24}
+[data-theme=light] .main-menu .mn-h{color:#7b86a8}
+[data-theme=light] .main-menu .i{color:var(--lt-blue)}
+[data-theme=light] .main-menu>button:hover,[data-theme=light] .main-menu>a.mn-item:hover{background:var(--lt-soft)}
+[data-theme=light] .main-menu b{color:var(--lt-ink)}
+[data-theme=light] .main-menu>button.mn-danger .i,[data-theme=light] .main-menu>button.mn-danger b{color:var(--pink)}
+[data-theme=light] .main-menu>button.mn-danger:hover{background:#fdecf0}
+[data-theme=light] .top .main-menu:before{background:var(--lt-line)}
+@media(max-width:760px){[data-theme=light] .mn-back{background:rgba(22,29,69,.35)}[data-theme=light] .top .main-menu{box-shadow:0 -18px 50px #2548cf26}}

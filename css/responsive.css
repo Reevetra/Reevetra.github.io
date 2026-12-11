@@ -1,0 +1,39 @@
+/* Responsive: header turns into an icon toolbar on small screens; filters collapse behind a button. */
+@media(max-width:900px){.top .actions{gap:6px}.top .save-state{display:none}}
+@media(max-width:760px){
+  .top{padding:14px;margin:-9px -9px 12px;border-radius:0 0 20px 20px;flex-wrap:nowrap;gap:10px}
+  .top .brand{min-width:0;flex:1}.top .brand strong{font-size:14px;letter-spacing:.8px}
+  .top .brand .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .top .actions{flex-wrap:nowrap;flex:none;width:auto}.top .actions .btn,.top .dd{flex:none}.top .lbl,.top .btn .i-chev{display:none}
+  .top .btn{width:38px;height:38px;padding:0}
+  .dd-menu{position:fixed;left:12px;right:12px;top:68px;min-width:0}
+  .filter-toggle{display:inline-flex;width:100%;justify-content:space-between}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters>*:not(.filter-toggle){display:none}.filters.open>*:not(.filter-toggle){display:flex}
+  .filters .filter-toggle,.filters .search-box,.filters #clearFilters{grid-column:1/-1}
+  .filters.open select.filter,.filters.open input.filter{display:block}
+  .up-actions{flex-direction:column;align-items:stretch}.up-actions .btn.lg{width:100%}
+  .chart-wrap{height:130px}.panel-head{flex-wrap:wrap}.panel-head .actions{width:100%}
+  .journal-wide .section-head{gap:8px}
+}
+@media(max-width:420px){.metric-value{font-size:22px}.tools{gap:3px}.tools .mini{width:26px}}
+
+/* ===== mobile header fix: title never runs under the buttons, menus anchor to the header ===== */
+.top{position:relative}
+.top .brand>div:last-child{min-width:0;flex:1}
+.top .brand .logo{flex:none}
+@media(max-width:760px){
+  .top .brand .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;line-height:1.35;overflow-wrap:anywhere}
+  .top .dd{position:static}
+  .top .dd-menu{position:absolute;left:10px;right:10px;top:calc(100% + 8px);min-width:0;max-height:min(70vh,520px);overflow:auto}
+}
+@media(max-width:480px){
+  .top{flex-wrap:wrap;row-gap:12px}
+  .top .brand{flex:1 1 100%}
+  .top .actions{flex:1 1 100%;width:100%;gap:8px}
+  .top .actions .btn,.top .actions .dd{flex:1 1 0}
+  .top .actions .dd .btn,.top .actions>.btn{width:100%}
+}
+
+/* KPI cards: long values (e.g. -$131637.86) must stay inside the card */
+.metric-flex>div:first-child{min-width:0;flex:1 1 auto}.metric-value{overflow-wrap:anywhere}
+@media(max-width:650px){.metric-flex .ring{display:none}.metric-flex>div:first-child{width:100%}.metric-value{font-size:clamp(15px,5vw,20px)}}

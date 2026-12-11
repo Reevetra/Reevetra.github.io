@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#060b26">
+<title>Reevetra · Features</title>
+<meta name="description" content="Everything Reevetra can do: MetaTrader statements, journaling with screenshots, stats, calendar, exports and private GitHub sync.">
+<link rel="icon" href="assets/img/favicon.svg?v=1.02" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css?v=1.02">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mt-journal-theme')||'dark'}catch(e){}</script>
+<script>try{if(localStorage.getItem('mt-journal-lang')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl'}}catch(e){}</script>
+<style>
+:root{--bg:#060b26;--panel:#0d1433;--panel2:#131b42;--field:#0a1029;--border:#1f2956;--text:#e9ecff;--muted:#8890b8;--violet:#7b6cf0;--blue:#3d70ff;--pink:#e9607c;--amber:#e9b25a;--green:#5ed39a;--glow:#3d70ff55;--r:18px}
+[data-theme=light]{--bg:#f3f5ff;--panel:#fff;--panel2:#eef1ff;--field:#f6f7ff;--border:#d9def5;--text:#141a3d;--muted:#5d6590;--violet:#5b45d6;--blue:#2f62f2;--pink:#d93f63;--amber:#b9791a;--green:#0e9f78;--glow:#2f62f233}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 Vazirmatn,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.8px;text-decoration:none}
+.brand i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#fff;font-style:normal}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:inherit;font-size:13px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{border-color:var(--violet);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent;color:#fff;box-shadow:0 8px 24px var(--glow)}
+.btn.lg{height:46px;padding:0 24px;font-size:15px}
+/* hero */
+.hero{position:relative;padding:76px 0 56px;text-align:center;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-10% -20% auto;height:560px;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 60%),radial-gradient(ellipse at 85% 30%,#e9607c22,transparent 55%);z-index:-1}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:5px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--muted);font-size:12px}
+.pill b{color:var(--green)}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.08;margin:20px auto 16px;max-width:880px;font-weight:700;letter-spacing:-1px}
+.grad{background:linear-gradient(100deg,var(--blue),var(--violet) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:16px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.candles{margin:44px auto 0;max-width:900px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(180deg,var(--panel),transparent);padding:18px 14px 6px;box-shadow:0 30px 80px #0006}
+.candles svg{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:18px auto 0}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.2}.stat span{color:var(--muted);font-size:12px}
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0 10px;counter-reset:j}
+.step{position:relative;padding:18px 16px 0;text-align:center}
+.step:before{counter-increment:j;content:counter(j);width:38px;height:38px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-weight:700;background:var(--panel);border:2px solid var(--violet);position:relative;z-index:1}
+.step:after{content:"";position:absolute;top:37px;left:50%;width:100%;height:2px;background:linear-gradient(90deg,var(--violet),transparent)}
+.step:last-child:after{display:none}.step b{display:block}.step span{color:var(--muted);font-size:12px}
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:34px;margin-top:40px}
+.toc{position:sticky;top:76px;align-self:start;display:grid;gap:2px;font-size:13px}
+.toc a{position:relative;isolation:isolate;text-decoration:none;color:var(--muted);padding:6px 12px;border-left:2px solid var(--border);transition:.2s}
+.toc a:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(to right,color-mix(in srgb,var(--violet) 22%,transparent),transparent 85%)}
+.toc a.on{color:var(--text);border-color:var(--violet)}
+.toc a.on:before{opacity:1}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:center;padding:34px 0;border-top:1px solid var(--border);scroll-margin-top:70px}
+.feat:nth-of-type(even) .txt{order:2}
+.num{font-size:12px;letter-spacing:2px;color:var(--violet);font-weight:700}
+.feat h2{font-size:26px;line-height:1.25;margin:6px 0 10px}
+.feat p{color:var(--muted)}
+.feat ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.feat li{display:flex;gap:9px;color:var(--text);font-size:13px}.feat li:before{content:"✓";color:var(--green);font-weight:700}
+.demo{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:0 20px 50px #0004}
+.demo:before{content:"LIVE SAMPLE";position:absolute;top:-9px;left:16px;font-size:9px;letter-spacing:1.5px;padding:1px 9px;border-radius:999px;background:var(--violet);color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.sub{color:var(--muted);font-size:11px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:10px;padding:1px 9px;border-radius:999px;border:1px solid var(--border);font-weight:600}
+.buy{border-color:#4f83ff;color:#8fb0ff}.sell{border-color:#ff5d8a;color:#ff9db8}
+.pos{color:var(--green)}.neg{color:var(--pink)}
+.chip{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.field{width:100%;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit;font-size:13px}
+.box{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* samples */
+.drop{border:2px dashed var(--violet);border-radius:16px;padding:22px;text-align:center;background:var(--field);cursor:pointer;transition:.2s}
+.drop:hover{background:var(--panel2);transform:scale(1.01)}
+.fchip{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--field);border:1px solid var(--border);font-size:12px;opacity:0;transform:translateY(8px);transition:.4s}
+.fchip.show{opacity:1;transform:none}.fchip .pb{flex:1;height:5px;border-radius:9px;background:var(--border);overflow:hidden}.fchip .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width 1.2s}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{display:flex;gap:7px;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.tab.on{border-color:var(--violet);background:var(--panel2)}.tab em{font-style:normal;color:var(--muted)}
+.acct{display:flex;gap:12px;align-items:center}.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:var(--field);border:1px solid var(--border);border-radius:12px;padding:9px 10px}.kpi small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.kpi b{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}th{font-size:9px;letter-spacing:1px;color:var(--muted);text-align:left;padding:6px;cursor:pointer;user-select:none}th:hover{color:var(--text)}td{padding:7px 6px;border-top:1px solid var(--border)}tr:hover td{background:var(--panel2)}
+.jd{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--border)}.jd.y{background:var(--green)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal div{aspect-ratio:1;border-radius:8px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--field);color:var(--muted);transition:.2s}
+.cal div b{font-size:10px;color:var(--text)}.cal div:hover{transform:scale(1.12);z-index:1}.cal .h{background:none;aspect-ratio:auto;font-size:9px;letter-spacing:1px}
+.stars{display:flex;gap:3px}.star{background:none;border:0;font-size:22px;color:var(--border);cursor:pointer;padding:0;transition:.15s}.star.on{color:var(--amber);transform:scale(1.1)}
+.chk{display:flex;gap:9px;align-items:center;padding:6px 2px;cursor:pointer;font-size:13px}.chk input{accent-color:var(--violet);width:16px;height:16px}.chk.done span{text-decoration:line-through;color:var(--muted)}
+.ed{border:1px solid var(--border);border-radius:12px;background:var(--field);overflow:hidden}.ed .tb{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--border)}.ed .tb button{border:0;background:none;color:var(--text);width:28px;height:26px;border-radius:7px;cursor:pointer;font:inherit}.ed .tb button:hover{background:var(--panel2)}
+.ed .body{padding:10px 12px;min-height:64px;outline:0}
+input[type=range]{width:100%;accent-color:var(--violet)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shot{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:zoom-in;position:relative;transition:.2s}.shot:hover{transform:translateY(-3px) rotate(-1deg)}.shot svg{width:100%;height:100%;display:block}
+.lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;place-items:center;padding:30px;cursor:zoom-out}.lb.on{display:grid}.lb svg{max-width:min(900px,92vw);max-height:80vh;border-radius:16px;border:1px solid var(--border)}
+.menu{display:grid;gap:4px}.menu button{display:flex;gap:11px;align-items:center;text-align:left;background:var(--field);border:1px solid var(--border);border-radius:12px;padding:9px 12px;color:var(--text);font:inherit;cursor:pointer;transition:.15s}
+.menu button:hover{border-color:var(--violet);transform:translateX(4px)}.menu b{display:block;font-size:12px}.menu small{color:var(--muted);font-size:10px}
+.sync{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--field);font-size:13px;transition:.3s}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.sync.dirty{border-color:var(--amber)}.sync.dirty i{background:var(--amber)}.sync.ok{border-color:var(--green)}.sync.ok i{background:var(--green)}.sync.busy i{background:var(--blue);animation:pulse .7s infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+kbd{font:inherit;font-size:10px;padding:1px 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:var(--field)}
+.btn kbd{background:#ffffff26;border-color:#ffffff59;color:inherit;margin-inline-start:6px}
+.devs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}.dev{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:12px}.dev b{display:block;font-size:20px}
+.bridge{display:grid;gap:4px;justify-items:center;color:var(--violet)}.bridge span{width:10px;height:10px;border-radius:50%;background:var(--violet);animation:fly 1.6s infinite}.bridge span:nth-child(2){animation-delay:.5s}@keyframes fly{0%,100%{opacity:.2;transform:translateX(-14px)}50%{opacity:1;transform:translateX(14px)}}
+.theme-demo{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;border:1px solid var(--border)}.theme-demo div{padding:16px;font-size:12px}.theme-demo .d{background:#0d1433;color:#e9ecff}.theme-demo .l{background:#fff;color:#141a3d}
+.foot{border-top:1px solid var(--border);margin-top:40px;padding:60px 0;text-align:center;position:relative}
+.foot h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--blue);color:#fff;padding:9px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:70}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* theme (icon only) + language on the header; Persian / RTL */
+.prefs{display:flex;align-items:center;gap:8px}
+.btn.ic{width:36px;padding:0;justify-content:center}.btn.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .btn.ic .moon,[data-theme=light] .btn.ic .sun{display:none}
+.lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--panel);padding:2px}
+.lang button{border:0;background:none;color:var(--muted);height:30px;min-width:36px;padding:0 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.lang button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+html[lang=fa] *{letter-spacing:0!important}
+html[lang=fa] .demo:before{content:"نمونه زنده";letter-spacing:0}
+html[dir=rtl] .demo:before{left:auto;right:16px}
+html[dir=rtl] .toc a{border-left:0;border-right:2px solid var(--border)}
+html[dir=rtl] .toc a.on{border-right-color:var(--violet)}
+html[dir=rtl] .toc a:before{background:linear-gradient(to left,color-mix(in srgb,var(--violet) 22%,transparent),transparent 85%)}
+html[dir=rtl] .step:after{left:auto;right:50%;background:linear-gradient(270deg,var(--violet),transparent)}
+html[dir=rtl] th,html[dir=rtl] .menu button{text-align:right}
+html[dir=rtl] .menu button:hover{transform:translateX(-4px)}
+html[dir=rtl] .cal,html[dir=rtl] svg,html[dir=rtl] kbd{direction:ltr}
+@media(max-width:480px){.bar .wrap{gap:8px}.brand{font-size:13px}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-of-type(even) .txt{order:0}.stats,.journey{grid-template-columns:1fr 1fr}.step:after{display:none}}
+/* cards never wider than the screen (a grid track set to 1fr grows to its widest content) */
+.layout>*,.feat>*,.txt,.demo,.demo>*{min-width:0}
+.demo{max-width:100%}.demo svg{max-width:100%}
+.demo table{width:100%}
+@media(max-width:600px){.demo table{display:block;overflow-x:auto;white-space:nowrap}}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.devs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.journey{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feat h2,.feat p,.feat li,.hero h1{overflow-wrap:anywhere}
+.menu button>span,.menu button>div{min-width:0}
+.hero,.foot{overflow-x:clip}
+@media(max-width:900px){.stats,.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wrap{padding:0 14px}.demo{padding:12px}.kpi b{font-size:14px}.feat h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* same card language as the app (readable labels, soft gradient cards, calmer calendar) */
+.kpi small{font-size:11px;font-weight:600;letter-spacing:.6px}.kpi b{font-size:18px}
+.sub{font-size:12px}th{font-size:10.5px;letter-spacing:.6px}.menu small{font-size:11px}
+[data-theme=dark]{--cardline:color-mix(in srgb,#fff 7%,transparent);--cardsh:0 18px 48px #0000004d;--glow:14%}
+[data-theme=light]{--cardline:var(--border);--cardsh:0 14px 40px #2548cf14,0 1px 2px #2548cf0d;--glow:9%}
+[data-theme=dark] .demo,[data-theme=dark] .stat,[data-theme=dark] .kpi{background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 90%,transparent),color-mix(in srgb,var(--panel) 96%,transparent))}
+[data-theme=light] .demo,[data-theme=light] .stat,[data-theme=light] .kpi{background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--violet) 4%,#fff))}
+[data-theme] .demo,[data-theme] .stat,[data-theme] .kpi{border-color:var(--cardline)}
+[data-theme] .demo,[data-theme] .stat{box-shadow:var(--cardsh)}
+.stat,.kpi{position:relative;overflow:hidden;isolation:isolate}
+.stat:after,.kpi:after{content:"";position:absolute;z-index:-1;width:90px;height:90px;border-radius:50%;right:-42px;top:-50px;background:color-mix(in srgb,var(--violet) var(--glow,12%),transparent);pointer-events:none}
+html[dir=rtl] .stat:after,html[dir=rtl] .kpi:after{right:auto;left:-42px}
+.cal{gap:7px}.cal div{border-radius:11px;font-size:11px;border:1px solid color-mix(in srgb,var(--text) 7%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--text) 4%,transparent),color-mix(in srgb,var(--text) 1%,transparent)),var(--field)}
+.cal div b{font-size:12.5px}.cal .h{border:0;background:none;font-size:11px;font-weight:600;letter-spacing:.6px}
+.cal .u,.cal .d{--k:var(--green);color:#8ff5c3;background:linear-gradient(150deg,color-mix(in srgb,var(--k) calc(var(--a)*100% + 4%),transparent),color-mix(in srgb,var(--k) calc(var(--a)*25%),transparent) 85%),var(--field);border-color:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--k) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
+.cal .d{--k:var(--pink);color:#ffa6b8}
+[data-theme=light] .cal .u{color:#06694f}[data-theme=light] .cal .d{color:#b01f40}
+.cal .u:hover,.cal .d:hover{box-shadow:inset 3px 0 0 var(--k),0 10px 26px color-mix(in srgb,var(--k) 20%,transparent)}
+html[dir=rtl] .kpi b{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir=rtl] .cal .u,html[dir=rtl] .cal .d{box-shadow:inset -3px 0 0 color-mix(in srgb,var(--k) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
+html[dir=rtl] .cal .u:hover,html[dir=rtl] .cal .d:hover{box-shadow:inset -3px 0 0 var(--k),0 10px 26px color-mix(in srgb,var(--k) 20%,transparent)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="#top"><i>◆</i>REEVETRA</a><span class="sp"></span>
+ <div class="prefs"><button class="btn ic" id="th" type="button" title="Switch theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="fa" title="فارسی">فا</button></div></div>
+ <a class="btn primary" href="./">Open the app →</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <span class="pill"><b>●</b> Private · Free · Runs in your browser</span>
+ <h1 data-fa='هر پوزیشن متاتریدر را به <span class="grad">درسی ماندگار</span> تبدیل کنید'>Turn every MetaTrader position into a <span class="grad">lesson you keep</span></h1>
+ <p class="lead">Upload a statement, journal each trade with notes, tags, checklists and screenshots, read your numbers, and keep a private copy on your own GitHub. No accounts, no servers that see your trades.</p>
+ <div class="cta"><a class="btn primary lg" href="./">Start journaling</a><a class="btn lg" href="#upload">See what it does ↓</a></div>
+ <div class="candles"><svg id="hero" viewBox="0 0 900 260" aria-label="Animated candlestick chart"></svg></div>
+ <div class="stats"><div class="stat"><b data-n="2">0</b><span>MetaTrader versions</span></div><div class="stat"><b data-n="10">0</b><span>journal field types</span></div><div class="stat"><b data-n="4">0</b><span>export formats</span></div><div class="stat"><b data-n="0">0</b><span>trades sent to anyone's server</span></div></div>
+</div></section>
+
+<div class="wrap">
+ <div class="journey reveal"><div class="step"><b>Upload</b><span>MT4 / MT5 report</span></div><div class="step"><b>Review</b><span>Notes, tags, screenshots</span></div><div class="step"><b>Learn</b><span>Stats, calendar, breakdowns</span></div><div class="step"><b>Keep</b><span>Export or sync to GitHub</span></div></div>
+
+ <div class="layout">
+ <nav class="toc" id="toc"></nav>
+ <div id="features">
+
+ <section class="feat reveal" id="upload" data-t="Statements"><div class="txt"><span class="num">01</span><h2>Drop a statement, get positions</h2><p>Drag an MT5 or MT4 report into the page. The parser reads the account, broker, server, currency and every closed position.</p><ul><li>HTML (.html/.htm) or CSV, detailed reports included</li><li>Notes follow the position ticket, so they survive the next statement</li><li>Weekly uploads add only the new positions</li></ul></div>
+  <div class="demo"><div class="drop" id="dz"><div style="font-size:26px">⬆</div><b>Drag &amp; drop your statement here</b><div class="sub">or click to try a sample upload</div></div><div id="fc"></div></div></section>
+
+ <section class="feat reveal" id="accounts" data-t="Accounts"><div class="txt"><span class="num">02</span><h2>Many accounts, one journal</h2><p>Each account number gets its own tab. Look at one account, or all statements combined. Different accounts are kept apart unless you choose to merge them.</p><ul><li>Real / demo / contest badges</li><li>Edit the broker, title, leverage and more</li><li data-fa='<b>حذف استیتمنت</b> آن را همه‌جا پاک می‌کند، از جمله گیت‌هاب'><b>Remove statement</b> deletes it everywhere, GitHub included</li><li data-fa='با حذف آخرین استیتمنت، ژورنال می‌ماند و بعداً می‌توانید استیتمنت دیگری به آن اضافه کنید؛ <b>حذف ژورنال</b> همه‌چیز را پاک می‌کند'>Removing the last statement keeps the journal, so you can add another one later; <b>Delete journal</b> erases everything</li></ul></div>
+  <div class="demo"><div class="tabs" id="atabs"></div><div class="box acct" id="acard"></div><div class="row" style="margin-top:10px"><button class="btn" type="button">✎ Edit</button><button class="btn" type="button">＋ Add statement</button><button class="btn" type="button" style="color:var(--pink);border-color:#e9607c66" id="rmDemo">🗑 Remove statement</button></div></div></section>
+
+ <section class="feat reveal" id="dash" data-t="Dashboard"><div class="txt"><span class="num">03</span><h2>Your numbers at a glance</h2><p>Net profit, profit factor, win rate and max drawdown on top. A second row adds profit split, expected payoff, recovery factor, Sharpe ratio and your Buy / Sell mix. Everything follows your filters: symbol, side, result, journal status and dates.</p><ul><li>Max drawdown measured against your initial deposit</li><li>Hover the balance curve to see the balance and the trade at that point</li><li>Outcome breakdown, largest win and loss, longest winning and losing streaks</li><li>Tag performance: net result and win rate of every setup or mistake tag you used</li><li>Filters collapse behind one button on phones</li></ul></div>
+  <div class="demo"><div class="kpis"><div class="kpi"><small>NET P/L</small><b class="pos" id="k1">+$0</b></div><div class="kpi"><small>WIN RATE</small><b id="k2">0%</b></div><div class="kpi"><small>MAX DRAWDOWN</small><b class="neg" id="k3">0%</b></div></div><svg id="eq" viewBox="0 0 400 130" style="width:100%"></svg><div class="row" style="margin-top:6px"><button class="chip on" data-r="0">All</button><button class="chip" data-r="1">Profitable</button><button class="chip" data-r="2">Losing</button></div></div></section>
+
+ <section class="feat reveal" id="results" data-t="Results"><div class="txt"><span class="num">04</span><h2>See where the edge really is</h2><p>The performance breakdown shows where money is made and lost, by symbol, weekday, hour and direction. Below it, the Results block rebuilds the MetaTrader report from your closed positions, so you can find what to do more and what to stop doing.</p><ul><li>Profit &amp; efficiency: profit factor, expected payoff, recovery factor, Sharpe ratio, Z-score, AHPR / GHPR, LR correlation and standard error</li><li>Balance drawdown (absolute, maximal, relative) and consecutive wins and losses</li><li>Holding time (shortest, longest, average) and a Long vs Short comparison</li><li>Best and worst day, best and worst symbol, average trades per day</li><li>Values the statement reports itself are marked ◆; the whole block can be collapsed</li></ul></div>
+  <div class="demo"><div class="row" style="margin-bottom:10px"><button class="chip on" data-b="s">Symbol</button><button class="chip" data-b="d">Side</button><button class="chip" data-b="w">Weekday</button></div><div id="bars" style="display:grid;gap:9px"></div></div></section>
+
+ <section class="feat reveal" id="table" data-t="Trade table"><div class="txt"><span class="num">05</span><h2>A history you can sort and search</h2><p>Every position in a sortable, paginated table. A green dot marks the ones you already journaled; click a row to open its workspace.</p><ul><li>Alt + ← → jumps between trades</li><li>Filter by symbol, side, result, journal status and dates, or search by ticket</li><li>10 / 20 / 50 / All per page</li></ul></div>
+  <div class="demo"><input class="field" id="tq" placeholder="Search position / symbol" style="margin-bottom:8px"><table><thead><tr><th data-s="4">DATE ⇅</th><th data-s="0">SYMBOL ⇅</th><th data-s="1">TYPE</th><th data-s="5">LOTS ⇅</th><th data-s="2">NET P/L ⇅</th><th>JOURNAL</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+ <section class="feat reveal" id="calendar" data-t="Calendar"><div class="txt"><span class="num">06</span><h2>Your month as a heat map</h2><p>Each day shows its result and trade count. Green days, red days and the streaks between them are obvious in seconds.</p><ul><li>A weekly total at the end of every row and a month summary: net, green days, red days, trading days</li><li>Click a day to filter the trade table to that day</li><li>Arrows move between months; the layout fits phones</li></ul></div>
+  <div class="demo"><div class="cal" id="cal"></div></div></section>
+
+ <section class="feat reveal" id="journal" data-t="Journal"><div class="txt"><span class="num">07</span><h2>A workspace for every trade</h2><p>Write what you saw and felt, then tag the setup and the mistakes. Tick your rules, rate the quality, score your confidence. The form is yours, so it fits SMC, price action or anything else.</p><ul><li>Rich notes with formatting and links, Persian and English (auto direction)</li><li>Tags with your own presets</li><li>Checklist, star rating, 1–10 scale, yes/no, number, short text, link</li></ul></div>
+  <div class="demo"><div class="row" style="justify-content:space-between"><div><b style="font-size:18px">EURUSD</b> <span class="badge buy">BUY</span></div><b class="pos">+$42.10</b></div>
+   <div class="ed" style="margin:10px 0"><div class="tb"><button><b>B</b></button><button><i>I</i></button><button>•</button><button>🔗</button></div><div class="body" contenteditable="true" dir="auto">Sweep of Asia low, then displacement and an FVG retest. Entry on the 5m…</div></div>
+   <div class="row" id="tags" style="margin-bottom:8px"></div>
+   <div class="grid2"><div class="box"><div class="sub">RULES</div><div id="chks"></div></div><div class="box"><div class="sub">QUALITY</div><div class="stars" id="stars"></div><div class="sub" style="margin-top:10px">CONFIDENCE · <b id="sv">6 / 10</b></div><input type="range" id="sc" min="1" max="10" value="6"></div></div></div></section>
+
+ <section class="feat reveal" id="fields" data-t="Custom fields"><div class="txt"><span class="num">08</span><h2>Add the fields you need</h2><p>Add a field to one trade or to all positions at once, and remove it the same way. Your template is saved, so new trades start with your structure.</p></div>
+  <div class="demo"><div class="box"><b>＋ Add journal field</b><input class="field" id="fn" placeholder="Field name · e.g. Entry quality" style="margin:8px 0"><div class="row"><select class="field" id="ft" style="flex:1"><option value="★">Star rating</option><option value="#">Number (R-multiple, risk %)</option><option value="✓">Yes / No (followed the plan?)</option><option value="🏷">Tags</option></select><button class="btn primary" id="fa" type="button">Add field</button></div></div><div id="flist" style="display:grid;gap:7px;margin-top:10px"></div></div></section>
+
+ <section class="feat reveal" id="shots" data-t="Screenshots"><div class="txt"><span class="num">09</span><h2>Paste a chart, keep the proof</h2><p data-fa='کلیدهای <kbd>Ctrl</kbd> + <kbd>V</kbd> را بزنید تا اسکرین‌شات مستقیماً در معامله پیست شود. تصاویر به WebP فشرده می‌شوند، روی دستگاه شما کش می‌شوند و روی گیت‌هاب به‌صورت فایل‌های جدا نگه داشته می‌شوند، پس یک کتابخانه‌ی بزرگ هرگز مرورگر را پر نمی‌کند.'>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste a screenshot straight into the trade. Pictures are compressed to WebP, cached on your device and kept as separate files on GitHub, so a big library never fills the browser.</p><ul><li>Full-screen viewer with a thumbnail strip</li><li>Download or delete, with Undo</li></ul></div>
+  <div class="demo"><div class="shots" id="sh"></div><div class="sub" style="margin-top:8px">Click a thumbnail to open the viewer.</div></div></section>
+
+ <section class="feat reveal" id="export" data-t="Export"><div class="txt"><span class="num">10</span><h2>Take it anywhere</h2><p>Back up the journal, share a read-only page with a mentor, open positions in a spreadsheet, or print the week.</p><ul><li>A reminder appears if you have not exported for 14 days</li></ul></div>
+  <div class="demo"><div class="menu" id="mn"></div></div></section>
+
+ <section class="feat reveal" id="sync" data-t="GitHub sync"><div class="txt"><span class="num">11</span><h2>Your data, in your own GitHub</h2><p data-fa='یک بار وارد شوید و ژورنال در یک مخزن <b>خصوصی</b> در حساب شما ذخیره می‌شود. ذخیره‌سازی دستی است: <b>ذخیره</b> یا <kbd>Ctrl</kbd> + <kbd>S</kbd> را بزنید. اگر با تغییرات ذخیره‌نشده خارج شوید، مرورگر اول می‌پرسد؛ در غیر این صورت چیزی نمی‌پرسد.'>Sign in once and the journal lives in a <b>private</b> repository in your account. Saving is manual: press <b>Save</b> or <kbd>Ctrl</kbd> + <kbd>S</kbd>. If you leave with unsaved changes the browser asks first, and not otherwise.</p><ul><li>Auto-save is an option in the sync menu</li><li>Screenshots are separate files, not bloated JSON</li></ul></div>
+  <div class="demo"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="sync" id="sp"><i></i><span>Local only</span></span><button class="btn primary" id="sb" type="button">Save <kbd>Ctrl S</kbd></button></div><textarea class="field" id="st" rows="3" placeholder="Type a note here and watch the status change…"></textarea><div class="sub" id="sl" style="margin-top:8px">Nothing to save yet.</div></div></section>
+
+ <section class="feat reveal" id="devices" data-t="Other devices"><div class="txt"><span class="num">12</span><h2>Sign in on a new device, pick up where you left</h2><p>The first time you connect another device, the app lists the journals it found on GitHub. Load one, merge it or replace this device. Changes from two devices are merged, and removing something removes it everywhere.</p><ul><li>GitHub comes first: when you refresh while connected, this device is made to match what is saved on GitHub, not what the browser cached</li><li>Edits, new statements and deleted journals from another device show up after a refresh (once they were saved to GitHub)</li><li>Unsaved changes on this device are never thrown away silently</li><li>The Restore dialog can also delete a journal from GitHub</li></ul></div>
+  <div class="demo"><div class="devs"><div class="dev">💻<b id="d1">32</b>positions</div><div class="bridge"><span></span><span></span></div><div class="dev">📱<b id="d2">32</b>positions</div></div>
+   <div class="box" style="margin-top:12px"><div class="row" style="justify-content:space-between"><div><b>My trade journal</b><div class="sub">32 positions · 14 journal entries · saved just now</div></div><button class="btn primary" id="ld" type="button">Load</button></div></div></div></section>
+
+ <section class="feat reveal" id="look" data-t="Look &amp; privacy"><div class="txt"><span class="num">13</span><h2>Dark, light and private</h2><p>Switch themes with one click. Everything stays in your browser unless you connect GitHub, and exports are sanitized before they are shown.</p><ul><li>Works on phones: the header turns into a compact toolbar</li><li>Theme and language switches sit right on the header, no menu needed</li><li data-fa='<kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> جابه‌جایی بین معاملات · <kbd>Esc</kbd> بازگشت · <kbd>Ctrl</kbd> + <kbd>S</kbd> ذخیره'><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch trade · <kbd>Esc</kbd> back · <kbd>Ctrl</kbd> + <kbd>S</kbd> save</li></ul></div>
+  <div class="demo"><div class="theme-demo"><div class="d"><b>Dark</b><br>Night-session friendly</div><div class="l"><b>Light</b><br>Clear in daylight</div></div><div class="row" style="margin-top:12px"><span class="badge">🔒 no tracking</span><span class="badge">💾 local first</span><span class="badge">🇮🇷 RTL notes</span></div></div></section>
+
+ </div></div>
+</div>
+
+<section class="foot"><div class="wrap"><h2 data-fa='معامله‌ی بعدی شما سزاوار یک <span class="grad">مرور</span> است'>Your next trade deserves a <span class="grad">review</span></h2><p class="sub" style="font-size:14px;margin-bottom:22px">Upload a statement and write the first note in under a minute.</p><a class="btn primary lg" href="./">Open Reevetra →</a></div></section>
+</main>
+<div class="lb" id="lb"></div><div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),q=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+/* theme */
+$('th').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('mt-journal-theme',n)}catch(e){}};
+/* hero candles */
+(function(){let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,p=130,h='';const svg=$('hero');h+='<defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3d70ff" stop-opacity=".35"/><stop offset="1" stop-color="#3d70ff" stop-opacity="0"/></linearGradient></defs>';for(let i=1;i<5;i++)h+=`<line x1="0" x2="900" y1="${i*50}" y2="${i*50}" stroke="currentColor" opacity=".07"/>`;const pts=[];
+for(let i=0;i<48;i++){const o=p,c=o+(r()-.46)*26,hi=Math.max(o,c)+r()*10,lo=Math.min(o,c)-r()*10;p=Math.min(215,Math.max(40,c));const x=14+i*18.5,up=c<o,col=up?'#5ed39a':'#e9607c';pts.push(`${x},${c}`);h+=`<g style="opacity:0;animation:cd .5s ${i*.04}s forwards"><line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="1.5"/><rect x="${x-5}" y="${Math.min(o,c)}" width="10" height="${Math.max(3,Math.abs(c-o))}" rx="2" fill="${col}"/></g>`}
+h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#7b6cf0" stroke-width="2" stroke-dasharray="1400" stroke-dashoffset="1400" style="animation:ln 3s .6s forwards"/>`;
+svg.innerHTML=h;const st=document.createElement('style');st.textContent='@keyframes cd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes ln{to{stroke-dashoffset:0}}';document.head.appendChild(st)})();
+/* count up */
+q('.stat b').forEach(b=>{const n=+b.dataset.n;let i=0;const t=setInterval(()=>{b.textContent=Math.min(n,++i);if(i>=n)clearInterval(t)},n?120:0);if(!n)b.textContent='0'});
+/* toc + reveal + scroll spy */
+const feats=q('.feat');$('toc').innerHTML=feats.map(f=>`<a href="#${f.id}" data-id="${f.id}">${f.dataset.t}</a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id){q('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}}}),{threshold:.25});q('.reveal').forEach(e=>io.observe(e));
+/* 01 upload */
+function fakeUpload(){const names=['ReportHistory-19002249.html','statement-demo-account.csv'],n=names[Math.floor(Math.random()*2)];const el=document.createElement('div');el.className='fchip';el.innerHTML=`<b>${n}</b><span class="sub">42.1 KB</span><div class="pb"><i></i></div><span class="st sub">Reading…</span>`;$('fc').prepend(el);requestAnimationFrame(()=>{el.classList.add('show');setTimeout(()=>el.querySelector('i').style.width='100%',60)});setTimeout(()=>{el.querySelector('.st').textContent='32 positions imported';el.querySelector('.st').style.color='var(--green)'},1300)}
+$('dz').onclick=fakeUpload;['dragover','drop'].forEach(t=>$('dz').addEventListener(t,e=>{e.preventDefault();if(t==='drop')fakeUpload()}));
+/* 02 accounts */
+const AC=[{n:'Exness · 25892621',k:'REAL',c:'#3d70ff',m:'Exness-MT5Real · USD · 1:500',p:21},{n:'ICMarkets · 27394778',k:'DEMO',c:'#e9607c',m:'ICMarkets-Demo · USD · 1:200',p:11}];let ai=-1;
+function rA(){$('atabs').innerHTML=`<button class="tab ${ai<0?'on':''}" data-i="-1">All statements <em>${AC.length}</em></button>`+AC.map((a,i)=>`<button class="tab ${ai===i?'on':''}" data-i="${i}">${a.n.split(' · ')[0]} <em>${a.p}</em></button>`).join('');
+$('acard').innerHTML=ai<0?`<div class="av" style="background:linear-gradient(135deg,#3d70ff,#7b6cf0)">≡</div><div><b>All statements</b><div class="sub">${AC.length} statements combined · ${AC.reduce((s,a)=>s+a.p,0)} positions</div></div>`:`<div class="av" style="background:${AC[ai].c}">${AC[ai].n[0]}</div><div><b>${AC[ai].n} <span class="badge">${AC[ai].k}</span></b><div class="sub">${AC[ai].m}</div></div>`;$('rmDemo').style.display=ai<0?'none':''}
+$('atabs').onclick=e=>{const b=e.target.closest('.tab');if(b){ai=+b.dataset.i;rA()}};
+$('rmDemo').onclick=()=>{if(ai>=0&&AC.length>1){AC.splice(ai,1);ai=-1;rA();toast('Statement removed (sample)')}else toast('Sample keeps one statement')};rA();
+/* 03 dashboard */
+const TR=[['EURUSD','BUY',42.1],['XAUUSD','SELL',-18.4],['GBPUSD','BUY',65.9],['US30','SELL',-31.2],['EURUSD','SELL',27.5],['XAUUSD','BUY',88.3],['GBPJPY','BUY',-22.7],['NAS100','BUY',54.0],['EURUSD','BUY',-9.8],['XAUUSD','SELL',36.6],['GBPUSD','SELL',19.2],['US30','BUY',-14.1]];
+let fr=0;function rD(){const L=TR.filter(t=>fr==0||(fr==1?t[2]>0:t[2]<0)),net=L.reduce((s,t)=>s+t[2],0),w=L.filter(t=>t[2]>0).length;let cum=0,pk=0,dd=0,pts=[];L.forEach((t,i)=>{cum+=t[2];pk=Math.max(pk,cum);dd=Math.max(dd,pk-cum);pts.push(cum)});$('k1').textContent=(net<0?'-$':'+$')+Math.abs(net).toFixed(0);$('k1').className=net<0?'neg':'pos';$('k2').textContent=L.length?Math.round(w/L.length*100)+'%':'—';$('k3').textContent=(dd/10).toFixed(1)+'%';
+const mx=Math.max(1,...pts),mn=Math.min(0,...pts),X=i=>10+i*(380/Math.max(1,pts.length-1)),Y=v=>115-(v-mn)/(mx-mn||1)*100;const d=pts.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');$('eq').innerHTML=`<defs><linearGradient id="eg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b6cf0" stop-opacity=".4"/><stop offset="1" stop-color="#7b6cf0" stop-opacity="0"/></linearGradient></defs><polygon points="10,125 ${d} ${X(pts.length-1)},125" fill="url(#eg)"/><polyline points="${d}" fill="none" stroke="#7b6cf0" stroke-width="2.5" stroke-linejoin="round"/>`}
+document.querySelector('[data-r]').parentElement.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;fr=+b.dataset.r;q('[data-r]').forEach(x=>x.classList.toggle('on',x===b));rD()};rD();
+/* 04 results */
+const BR={s:[['EURUSD',59.8],['XAUUSD',106.5],['GBPUSD',85.1],['US30',-45.3],['GBPJPY',-22.7],['NAS100',54]],d:[['BUY',226.4],['SELL',13.7]],w:[['Mon',48],['Tue',-26],['Wed',92],['Thu',31],['Fri',-14]]};let bk='s';
+function rB(){const L=BR[bk],m=Math.max(...L.map(x=>Math.abs(x[1])));$('bars').innerHTML=L.map(([n,v])=>`<div><div class="row" style="justify-content:space-between;font-size:12px"><span>${n}</span><b class="${v<0?'neg':'pos'}">${v<0?'-':'+'}$${Math.abs(v).toFixed(0)}</b></div><div style="height:8px;border-radius:9px;background:var(--field);overflow:hidden"><div style="height:100%;width:${Math.abs(v)/m*100}%;border-radius:9px;background:${v<0?'var(--pink)':'linear-gradient(90deg,var(--blue),var(--green))'};transition:width .6s"></div></div></div>`).join('')}
+$('bars').previousElementSibling.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;bk=b.dataset.b;q('[data-b]').forEach(x=>x.classList.toggle('on',x===b));rB()};rB();
+/* 05 table */
+let rows=TR.map((t,i)=>[...t,i%3!==2,'12.'+String(2+i).padStart(2,'0'),(0.1+(i*37%9)/10).toFixed(2)]),sk=-1,sd=1;function rT(){const f=$('tq').value.toLowerCase();let L=rows.filter(r=>r[0].toLowerCase().includes(f));if(sk>=0)L=[...L].sort((a,b)=>(a[sk]>b[sk]?1:-1)*sd);$('tb').innerHTML=L.slice(0,7).map(r=>`<tr><td class="sub">${r[4]}</td><td><b>${r[0]}</b></td><td><span class="badge ${r[1]==='BUY'?'buy':'sell'}">${r[1]}</span></td><td>${r[5]}</td><td class="${r[2]<0?'neg':'pos'}">${r[2]<0?'-':'+'}$${Math.abs(r[2]).toFixed(2)}</td><td><span class="jd ${r[3]?'y':''}"></span></td></tr>`).join('')}
+$('tq').oninput=rT;q('th[data-s]').forEach(th=>th.onclick=()=>{const k=+th.dataset.s;sd=sk===k?-sd:1;sk=k;rT()});rT();
+/* 06 calendar */
+(function(){let h=['M','T','W','T','F','S','S'].map((d,i)=>`<div class="h" data-fa="${'دسچپجشی'[i]}">${d}</div>`).join(''),s=11;for(let i=0;i<35;i++){const wk=i%7>4;if(wk||i<2||i>31){h+='<div style="opacity:.35"></div>';continue}s=(s*16807)%2147483647;const v=Math.round(((s%1000)/1000-.42)*140),n=1+s%4,a=(Math.min(75,20+Math.abs(v)/2)/200).toFixed(2);h+=`<div class="${v>0?'u':'d'}" style="--a:${a}" title="${n} trades"><b>${i-1}</b>${v>0?'+':''}${v}</div>`}$('cal').innerHTML=h})();
+/* 07 journal */
+(function(){const T=['Liquidity sweep','FVG','Reversal','Breakout','FOMO','Early entry'];$('tags').innerHTML=T.map((t,i)=>`<button class="chip ${i<2?'on':''}">${t}</button>`).join('');$('tags').onclick=e=>{const b=e.target.closest('.chip');if(b)b.classList.toggle('on')};
+const C=['Followed my plan','Risk within limit','Waited for confirmation','No revenge trade'];$('chks').innerHTML=C.map((c,i)=>`<label class="chk ${i<2?'done':''}"><input type="checkbox" ${i<2?'checked':''}><span>${c}</span></label>`).join('');$('chks').onchange=e=>e.target.closest('.chk').classList.toggle('done',e.target.checked);
+let st=4;const rs=()=>{$('stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="star ${n<=st?'on':''}" data-n="${n}">★</button>`).join('')};rs();$('stars').onclick=e=>{const b=e.target.closest('.star');if(b){st=+b.dataset.n;rs()}};$('sc').oninput=e=>$('sv').textContent=e.target.value+' / 10'})();
+/* 08 fields */
+(function(){const L=[['Entry quality','★'],['R-multiple','#']];function r(){$('flist').innerHTML=L.map((f,i)=>`<div class="box row" style="justify-content:space-between"><span><b>${f[1]}</b> ${f[0]}</span><button class="chip" data-d="${i}">remove</button></div>`).join('')}r();$('fa').onclick=()=>{const n=$('fn').value.trim();if(!n){toast('Give the field a name');return}L.push([n,$('ft').value]);$('fn').value='';r()};$('flist').onclick=e=>{const b=e.target.closest('[data-d]');if(b){L.splice(+b.dataset.d,1);r()}}})();
+/* 09 screenshots */
+(function(){const P=[['#3d70ff','#7b6cf0'],['#e9607c','#7b6cf0'],['#0e9f78','#3d70ff']];const svg=(i,big)=>{let y=60,h='';for(let k=0;k<26;k++){const o=y,c=y+(Math.sin(k*(i+2)*.7)*14+(k%3-1)*6),col=c<o?'#5ed39a':'#e9607c';y=c;h+=`<line x1="${12+k*14}" x2="${12+k*14}" y1="${Math.min(o,c)-8}" y2="${Math.max(o,c)+8}" stroke="${col}"/><rect x="${8+k*14}" y="${Math.min(o,c)}" width="8" height="${Math.abs(c-o)+3}" fill="${col}"/>`}return `<svg viewBox="0 0 380 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}${big?'b':''}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${P[i][0]}" stop-opacity=".25"/><stop offset="1" stop-color="${P[i][1]}" stop-opacity=".1"/></linearGradient></defs><rect width="380" height="120" fill="#0d1433"/><rect width="380" height="120" fill="url(#g${i}${big?'b':''})"/>${h}<text x="10" y="14" fill="#8890b8" font-size="9">EURUSD · M5 · screenshot ${i+1}</text></svg>`};
+$('sh').innerHTML=P.map((_,i)=>`<div class="shot" data-i="${i}">${svg(i)}</div>`).join('');$('sh').onclick=e=>{const s=e.target.closest('.shot');if(s){$('lb').innerHTML=svg(+s.dataset.i,1);$('lb').classList.add('on')}};$('lb').onclick=()=>$('lb').classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')})})();
+/* 10 export */
+$('mn').innerHTML=[['🗄','Journal data','.json · back up and re-import','journal.json'],['🌐','HTML view','.html · read-only, easy to share','view.html'],['▦','Positions CSV','.csv · opens in Excel / Sheets','positions.csv'],['📄','Weekly report','.html · latest trading week, print to PDF','weekly.html']].map(a=>`<button type="button" data-f="${a[3]}"><span style="font-size:18px">${a[0]}</span><span><b>${a[1]}</b><small>${a[2]}</small></span></button>`).join('');$('mn').onclick=e=>{const b=e.target.closest('[data-f]');if(b)toast('Exporting '+b.dataset.f+' (sample)')};
+/* 11 sync */
+(function(){const p=$('sp'),t=p.lastChild,l=$('sl');let dirty=false,busy=false;const set=(c,x,y)=>{p.className='sync '+c;t.textContent=x;l.textContent=y};
+$('st').oninput=()=>{if(busy)return;dirty=true;set('dirty','Not yet on GitHub','You have changes that are only on this device. Press Save or Ctrl+S.')};
+function save(){if(busy)return;if(!dirty){toast('Nothing new to save');return}busy=true;set('busy','Syncing…','Talking to GitHub…');setTimeout(()=>{busy=false;dirty=false;set('ok','Synced just now','Everything is on GitHub. Leaving now shows no warning.')},1200)}
+$('sb').onclick=save;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&document.activeElement===$('st')){e.preventDefault();save()}})})();
+/* 12 devices */
+$('ld').onclick=function(){$('d2').textContent='0';this.textContent='Loading…';let n=0;const t=setInterval(()=>{$('d2').textContent=Math.min(32,n+=4);if(n>=32){clearInterval(t);this.textContent='Loaded ✓'}},90)};$('ld').click();
+</script>
+<script src="js/features-i18n.js?v=1.02"></script>
+</body>
+</html>
