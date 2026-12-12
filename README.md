@@ -89,7 +89,7 @@ To enable **Connect GitHub** on your own deployment, follow `server-setup/SETUP-
 ```
 index.html          page markup (no inline CSS/JS)
 features.html       feature tour with live samples (standalone page)
-css/fonts.css       @font-face (Vazirmatn, one font for the whole site)
+css/fonts.css       @font-face (Arad Regular + Bold, one font for the whole site)
 css/base.css        layout, core components, palette variables
 css/theme.css       palette, tiles, gallery, lightbox
 css/components.css  icons, dropdown, dialog, new field types, chart hover
@@ -119,7 +119,7 @@ js/github.js        GitHub sync (OAuth login, private repo storage, live merge)
 js/i18n.js          English / Persian translation of the app
 js/features-i18n.js Persian (RTL) translation of features.html
 js/app.js           wiring: upload flow, menus, theme, compact header, init
-assets/             fonts (Vazirmatn), favicon, vendor/purify.min.js
+assets/             fonts (Arad), favicon, vendor/purify.min.js
 server-setup/       guide + Cloudflare Worker that exchanges the OAuth code for a token (stores nothing)
 docs/BLUEPRINT.md   architecture, data model, flows
 docs/CHANGELOG.md   version history
@@ -146,4 +146,4 @@ publish/             Windows publishing helpers (publish.bat, publish-login.bat 
 | Switched browser or lost data | Restore from GitHub, or import the exported `.json` |
 
 ## License
-MIT, see `LICENSE`. The bundled font (Vazirmatn, SIL OFL 1.1) and DOMPurify (Apache-2.0 or MPL-2.0) keep their own licenses; see `THIRD-PARTY.md`.
+MIT, see `LICENSE`. The bundled font (Arad) and DOMPurify (Apache-2.0 or MPL-2.0) keep their own licenses; see `THIRD-PARTY.md`.

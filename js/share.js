@@ -1,6 +1,6 @@
 'use strict';
 /* Read-only, self-contained HTML view of the statement + journal (easy to share, not editable). */
-const VIEW_CSS = `*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Vazirmatn","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+const VIEW_CSS = `*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Arad","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 :root{--bg:#060b26;--pn:#0d1433;--p2:#131b42;--bd:#1f2956;--tx:#e9ecff;--mu:#8890b8;--ac:#7b6cf0;--gr:#5ed39a;--rd:#e9607c}
 [data-t=light]{--bg:#eef0fa;--pn:#fff;--p2:#f4f5fc;--bd:#d9ddf0;--tx:#1b2140;--mu:#646b8f;--ac:#5b45d6;--gr:#0e9f78;--rd:#d83e65}
 .w{max-width:1180px;margin:0 auto;padding:0 16px 40px}header{background:linear-gradient(135deg,#5846d8,#33308c);color:#fff;border-radius:0 0 24px 24px;padding:22px 24px;margin-bottom:18px}
@@ -49,7 +49,7 @@ function viewSection(s) {
 async function fontCss() {
   if (!/^https?:/.test(location.protocol)) return '';
   try {
-    const files = [['Vazirmatn', '300', 'Vazirmatn-Light'], ['Vazirmatn', '400', 'Vazirmatn-Regular'], ['Vazirmatn', '600', 'Vazirmatn-SemiBold'], ['Vazirmatn', '700', 'Vazirmatn-Bold']];
+    const files = [['Arad', '400', 'Arad-Regular'], ['Arad', '700', 'Arad-Bold']];
     let css = '';
     for (const [fam, w, f] of files) {
       const buf = new Uint8Array(await (await fetch(`assets/fonts/${f}.woff2`)).arrayBuffer());

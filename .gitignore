@@ -1,0 +1,8 @@
+publish/
+publish.bat
+publish-auth.ps1
+publish-login.bat
+publish-login.ps1
+publish-log.txt
+publish-token.dat
+publish-user.txt

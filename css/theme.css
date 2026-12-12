@@ -2,7 +2,7 @@
 [data-theme=dark]{--bg:#060b26;--panel:#0d1433;--panel2:#131b42;--border:#1f2956;--text:#e9ecff;--muted:#8890b8;--teal:#7b6cf0;--teal2:#5f4bdc;--pink:#e9607c;--amber:#e9b25a;--field:#0a1029;--green:#5ed39a;--shadow:0 18px 50px #0008;--r:10px}
 [data-theme=light]{--r:10px}
 [data-theme=light]{--green:#0e9f78;--teal:#5b45d6;--teal2:#5b45d6}
-:root{font-family:Poppins,"Segoe UI",Inter,Arial,sans-serif}body{font-family:inherit}
+:root{font-family:"Arad","Segoe UI",system-ui,sans-serif}body{font-family:inherit}
 .top{background:linear-gradient(135deg,#3366f5,#2548cf);border-radius:0 0 28px 28px;padding:18px 22px;margin:-15px -15px 16px;box-shadow:0 14px 34px #1b3bb855;color:#fff}.top .sub,.top .save-state{color:#dbe4ff}
 .logo{background:#fff;color:#2f62f2;border-radius:12px}.top .btn{background:#ffffff22;border-color:#ffffff40;color:#fff}.top .btn:hover{background:#ffffff38;border-color:#fff}
 .btn,.filter,.mini,.chip{border-radius:999px}.btn.primary{background:#3d70ff;border-color:#3d70ff;color:#fff;box-shadow:0 4px 0 #1b2f86}
@@ -61,5 +61,5 @@ kbd{font:inherit;font-size:10px;padding:1px 6px;border:1px solid var(--border);b
 #lightImage{justify-self:center;align-self:center;max-width:min(88vw,1500px);max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px #000a;min-height:0}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:56px;border-radius:10px;border:1px solid var(--border);background:#0d1433cc;color:#fff;font-size:26px;line-height:1}.lb-nav:hover{border-color:var(--teal)}.lb-nav.prev{left:14px}.lb-nav.next{right:14px}
 .lb-strip{display:flex;gap:8px;justify-content:center;padding:12px 16px 16px;overflow-x:auto}.lb-strip img{width:84px;height:56px;object-fit:cover;border-radius:6px;border:2px solid transparent;opacity:.5;cursor:pointer;flex:none;transition:opacity .15s}.lb-strip img:hover{opacity:.85}.lb-strip img.on{border-color:var(--teal);opacity:1}
-.toast button{margin-left:12px;background:#ffffff26;border:0;border-radius:6px;color:#fff;padding:3px 10px;font-weight:600}.toast button:hover{background:#ffffff40}
+.toast button{margin-left:12px;background:#ffffff26;border:0;border-radius:6px;color:#fff;padding:3px 10px;font-weight:700}.toast button:hover{background:#ffffff40}
 #addFieldBox .row{flex-wrap:nowrap}

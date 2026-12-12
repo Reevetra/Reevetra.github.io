@@ -6,7 +6,7 @@
 /* ---- header ---- */
 .top .actions{gap:8px;flex-wrap:nowrap}
 .top .brand .sub{opacity:.85}
-.top .btn.save-btn{background:#fff;color:#2548cf;border-color:#fff;font-weight:600}
+.top .btn.save-btn{background:#fff;color:#2548cf;border-color:#fff;font-weight:700}
 .top .btn.save-btn:hover{background:#eef2ff}
 .top .btn.save-btn.dirty{box-shadow:0 0 0 3px #ffd37a66}
 .top .btn.menu-btn{padding-inline:14px}
@@ -20,7 +20,7 @@
 .main-menu>button,.main-menu>a.mn-item{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:10px 11px;color:var(--text);text-decoration:none;cursor:pointer}
 .main-menu>button:hover,.main-menu>a.mn-item:hover{background:var(--panel2)}
 .main-menu .i{flex:none;color:var(--teal)}
-.main-menu b{display:block;font-weight:600;font-size:12px}
+.main-menu b{display:block;font-weight:700;font-size:12px}
 .main-menu small{display:block;color:var(--muted);font-size:10px;margin-top:1px;line-height:1.4}
 .mn-row{display:flex;gap:12px;align-items:center;padding:8px 11px}
 .mn-row>span{flex:1;min-width:0}
@@ -145,7 +145,7 @@ html[dir=rtl] .dd-menu:not(.hidden){transform-origin:top left}
 [data-theme=light] .top .logo{background:var(--lt-soft);color:#2f62f2;border:1px solid #d5defa;border-radius:12px}
 [data-theme=light] .top .btn{background:#fff;border-color:var(--lt-line);color:#25305c;box-shadow:0 1px 2px #2548cf0d}
 [data-theme=light] .top .btn:hover{background:#f3f6ff;border-color:#b9c6ee}
-[data-theme=light] .top .btn.save-btn{background:#fff;color:var(--lt-blue);border-color:var(--lt-line);font-weight:600}
+[data-theme=light] .top .btn.save-btn{background:#fff;color:var(--lt-blue);border-color:var(--lt-line);font-weight:700}
 [data-theme=light] .top .btn.save-btn:hover{background:var(--lt-soft);border-color:#b9c6ee}
 [data-theme=light] .top .btn.save-btn.dirty{background:var(--lt-blue);color:#fff;border-color:var(--lt-blue);box-shadow:0 0 0 3px #ffd37a99}
 [data-theme=light] .top .btn.save-btn.dirty:hover{background:#1d3bb0}

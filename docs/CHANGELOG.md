@@ -3,6 +3,11 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.03
+- **New site font: Arad.** Vazirmatn was removed (`assets/fonts/Vazirmatn-*.woff2` and `licenses/Vazirmatn-OFL.txt` deleted) and replaced by `assets/fonts/Arad-Regular.woff2` and `Arad-Bold.woff2`. `css/fonts.css`, the font stacks in `components.css`, `base.css`, `theme.css`, `features.html` and the shared-view page (`js/share.js`, which also embeds the two Arad files) now use Arad.
+- **Only two weights across the whole project**: every `font-weight` is now 400 (Regular) or 700 (Bold); former 300/500 became 400 and 600/800 became 700.
+- Version bump to 1.03 on every file (`js/version.js` and all `?v=`).
+
 ## 1.02
 - **Publish files moved to the `publish/` folder** (`publish.bat`, `publish-login.bat`, the `.ps1` helpers, `publish-log.txt`, `publish-user.txt`, `publish-token.dat`). The folder and the old file names are in `.gitignore`, and `publish.bat` now also removes any of these files that an earlier version had already pushed, so none of them is uploaded to GitHub any more. Run `publish\publish.bat` (and `publish\publish-login.bat` if you need to sign in again).
 - **Version bump to 1.02 on every file**: `js/version.js`, the `?v=` on all CSS/JS tags, and now also on the favicon, `assets/vendor/purify.min.js` and the font URLs in `css/fonts.css`, so GitHub Pages / browsers stop serving cached old copies.

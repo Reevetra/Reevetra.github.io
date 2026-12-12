@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#060b26">
 <title>Reevetra · Features</title>
 <meta name="description" content="Everything Reevetra can do: MetaTrader statements, journaling with screenshots, stats, calendar, exports and private GitHub sync.">
-<link rel="icon" href="assets/img/favicon.svg?v=1.02" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css?v=1.02">
+<link rel="icon" href="assets/img/favicon.svg?v=1.03" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css?v=1.03">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('mt-journal-theme')||'dark'}catch(e){}</script>
 <script>try{if(localStorage.getItem('mt-journal-lang')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl'}}catch(e){}</script>
 <style>
 :root{--bg:#060b26;--panel:#0d1433;--panel2:#131b42;--field:#0a1029;--border:#1f2956;--text:#e9ecff;--muted:#8890b8;--violet:#7b6cf0;--blue:#3d70ff;--pink:#e9607c;--amber:#e9b25a;--green:#5ed39a;--glow:#3d70ff55;--r:18px}
 [data-theme=light]{--bg:#f3f5ff;--panel:#fff;--panel2:#eef1ff;--field:#f6f7ff;--border:#d9def5;--text:#141a3d;--muted:#5d6590;--violet:#5b45d6;--blue:#2f62f2;--pink:#d93f63;--amber:#b9791a;--green:#0e9f78;--glow:#2f62f233}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 Vazirmatn,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 "Arad","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}h1,h2,h3,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 /* top bar */
@@ -66,7 +66,7 @@ a{color:inherit}h1,h2,h3,p{margin:0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 .sub{color:var(--muted);font-size:11px}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{font-size:10px;padding:1px 9px;border-radius:999px;border:1px solid var(--border);font-weight:600}
+.badge{font-size:10px;padding:1px 9px;border-radius:999px;border:1px solid var(--border);font-weight:700}
 .buy{border-color:#4f83ff;color:#8fb0ff}.sell{border-color:#ff5d8a;color:#ff9db8}
 .pos{color:var(--green)}.neg{color:var(--pink)}
 .chip{padding:4px 12px;border-radius:999px;border:1px solid var(--border);background:var(--field);color:var(--text);font:inherit;font-size:12px;cursor:pointer;transition:.15s}
@@ -115,7 +115,7 @@ kbd{font:inherit;font-size:10px;padding:1px 7px;border:1px solid var(--border);b
 .btn.ic{width:36px;padding:0;justify-content:center}.btn.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-theme=dark] .btn.ic .moon,[data-theme=light] .btn.ic .sun{display:none}
 .lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--panel);padding:2px}
-.lang button{border:0;background:none;color:var(--muted);height:30px;min-width:36px;padding:0 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.lang button{border:0;background:none;color:var(--muted);height:30px;min-width:36px;padding:0 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .lang button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
 html[lang=fa] *{letter-spacing:0!important}
 html[lang=fa] .demo:before{content:"نمونه زنده";letter-spacing:0}
@@ -144,7 +144,7 @@ html[dir=rtl] .cal,html[dir=rtl] svg,html[dir=rtl] kbd{direction:ltr}
 @media(max-width:480px){.wrap{padding:0 14px}.demo{padding:12px}.kpi b{font-size:14px}.feat h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* same card language as the app (readable labels, soft gradient cards, calmer calendar) */
-.kpi small{font-size:11px;font-weight:600;letter-spacing:.6px}.kpi b{font-size:18px}
+.kpi small{font-size:11px;font-weight:700;letter-spacing:.6px}.kpi b{font-size:18px}
 .sub{font-size:12px}th{font-size:10.5px;letter-spacing:.6px}.menu small{font-size:11px}
 [data-theme=dark]{--cardline:color-mix(in srgb,#fff 7%,transparent);--cardsh:0 18px 48px #0000004d;--glow:14%}
 [data-theme=light]{--cardline:var(--border);--cardsh:0 14px 40px #2548cf14,0 1px 2px #2548cf0d;--glow:9%}
@@ -156,7 +156,7 @@ html[dir=rtl] .cal,html[dir=rtl] svg,html[dir=rtl] kbd{direction:ltr}
 .stat:after,.kpi:after{content:"";position:absolute;z-index:-1;width:90px;height:90px;border-radius:50%;right:-42px;top:-50px;background:color-mix(in srgb,var(--violet) var(--glow,12%),transparent);pointer-events:none}
 html[dir=rtl] .stat:after,html[dir=rtl] .kpi:after{right:auto;left:-42px}
 .cal{gap:7px}.cal div{border-radius:11px;font-size:11px;border:1px solid color-mix(in srgb,var(--text) 7%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--text) 4%,transparent),color-mix(in srgb,var(--text) 1%,transparent)),var(--field)}
-.cal div b{font-size:12.5px}.cal .h{border:0;background:none;font-size:11px;font-weight:600;letter-spacing:.6px}
+.cal div b{font-size:12.5px}.cal .h{border:0;background:none;font-size:11px;font-weight:700;letter-spacing:.6px}
 .cal .u,.cal .d{--k:var(--green);color:#8ff5c3;background:linear-gradient(150deg,color-mix(in srgb,var(--k) calc(var(--a)*100% + 4%),transparent),color-mix(in srgb,var(--k) calc(var(--a)*25%),transparent) 85%),var(--field);border-color:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--k) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
 .cal .d{--k:var(--pink);color:#ffa6b8}
 [data-theme=light] .cal .u{color:#06694f}[data-theme=light] .cal .d{color:#b01f40}
@@ -297,6 +297,6 @@ $('sb').onclick=save;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e
 /* 12 devices */
 $('ld').onclick=function(){$('d2').textContent='0';this.textContent='Loading…';let n=0;const t=setInterval(()=>{$('d2').textContent=Math.min(32,n+=4);if(n>=32){clearInterval(t);this.textContent='Loaded ✓'}},90)};$('ld').click();
 </script>
-<script src="js/features-i18n.js?v=1.02"></script>
+<script src="js/features-i18n.js?v=1.03"></script>
 </body>
 </html>

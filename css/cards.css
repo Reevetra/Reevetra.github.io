@@ -5,9 +5,9 @@
    Light theme keeps its own look. */
 
 /* 1. Readable small labels (were 9-10px) */
-.metric-label{font-size:11.5px;font-weight:600;letter-spacing:.5px;line-height:1.35;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
+.metric-label{font-size:11.5px;font-weight:700;letter-spacing:.5px;line-height:1.35;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
 .metric-foot,.ts,.split span{font-size:11.5px}
-.tile-h{font-size:11.5px;font-weight:600;letter-spacing:.45px;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
+.tile-h{font-size:11.5px;font-weight:700;letter-spacing:.45px;color:color-mix(in srgb,var(--muted) 78%,var(--text))}
 .mi,.ti{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--teal) 16%,transparent)}
 [data-theme=dark] .mi,[data-theme=dark] .ti{color:#a99dff}
 
@@ -26,11 +26,11 @@ html[dir=rtl] .metric:after,html[dir=rtl] .tile:after{right:auto;left:-52px}
 [data-theme=dark] .stat-box{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
 
 /* 3. Monthly calendar: tinted gradients instead of flat fills, soft borders, accent bar, bigger numbers */
-.cal-h{font-size:11px;font-weight:600;letter-spacing:.6px;padding:2px 6px}
+.cal-h{font-size:11px;font-weight:700;letter-spacing:.6px;padding:2px 6px}
 .cal-sum{font-size:13px}.cal-sum b{font-weight:700}
 .cal-d{border-radius:9px;border-color:color-mix(in srgb,var(--text) 8%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--text) 4%,transparent),color-mix(in srgb,var(--text) 1%,transparent)),var(--field)}
 .cal-d.we:not(.has){background:color-mix(in srgb,var(--field) 55%,var(--bg));border-color:color-mix(in srgb,var(--text) 5%,transparent)}
-.cal-d .dn{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--text) 72%,transparent);opacity:1}
+.cal-d .dn{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--text) 72%,transparent);opacity:1}
 .cal-d b{font-weight:700;letter-spacing:-.2px}
 .cal-d small{font-size:11px;color:color-mix(in srgb,var(--text) 62%,transparent)}
 .cal-d.up,.cal-d.down{--k:var(--green);background:linear-gradient(150deg,color-mix(in srgb,var(--k) calc(var(--a,.15)*100% + 4%),transparent),color-mix(in srgb,var(--k) calc(var(--a,.15)*25%),transparent) 85%),var(--field);border-color:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--k) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text) 6%,transparent)}
