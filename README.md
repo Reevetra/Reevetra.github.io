@@ -1,23 +1,79 @@
-# Reevetra
+![Reevetra: Review every trade. Keep your data.](assets/img/social-preview.jpg)
 
-Reevetra (*Review Every Trade*) is a free, open-source, private, browser-only journal for MetaTrader 4 / 5 statements. Upload a report, journal every position
-(rich notes, tags, checklists, ratings, screenshots…), read your numbers, and share a read-only HTML view.
-Nothing is uploaded anywhere unless you connect GitHub (optional): data lives in your browser's `localStorage`,
-and with GitHub connected a second copy is saved to a private repository in your own account (`trade-journal-data`).
+# Reevetra: Free Open-Source Trading Journal for MetaTrader 4 & 5
 
-- Live site: https://reevetra.github.io/
-- Feature tour (with live samples): https://reevetra.github.io/features.html
-- Source: https://github.com/Reevetra/Reevetra.github.io
-- License: MIT (see `LICENSE`; third-party notices in `THIRD-PARTY.md`)
-- Current version: see `js/version.js` and `docs/CHANGELOG.md`
-- Languages: English (default) and Persian (RTL)
-- Themes: dark and light (switch on the header)
+**English** | [فارسی](README.fa.md)
+
+[![Live site](https://img.shields.io/badge/live-reevetra.github.io-7b6cf0)](https://reevetra.github.io/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3d70ff)](LICENSE)
+[![Works offline](https://img.shields.io/badge/data-stays%20in%20your%20browser-1bc5b3)](#privacy-and-security)
+[![Languages](https://img.shields.io/badge/languages-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-e9607c)](README.fa.md)
+
+**Reevetra** (*Review Every Trade*) is a free, open-source, private **trading journal** that runs entirely in your browser.
+Upload your **MetaTrader 4 (MT4)** or **MetaTrader 5 (MT5)** account statement, journal every position with rich notes, tags,
+checklists, ratings and screenshots, read your trading statistics, and share a read-only HTML view of your journal.
+No account, no sign-up, no server that sees your trades.
+
+- **Live site (use it now):** https://reevetra.github.io/
+- **Feature tour with live demos:** https://reevetra.github.io/features.html
+- **Source code:** https://github.com/Reevetra/Reevetra.github.io
+- **Languages:** English and Persian / Farsi (RTL), dark and light themes
+- **License:** MIT
+
+> Keywords: trading journal, trade journal, forex journal, MetaTrader journal, MT4 journal, MT5 journal,
+> MetaTrader statement analyzer, trading statistics, trade review, free open-source trading journal,
+> ژورنال معاملاتی، ژورنال ترید، ژورنال متاتریدر.
+
+## Why Reevetra
+
+- **Built for MetaTrader.** Reads MT4 and MT5 statements (`.html`, `.htm`, `.csv`), including the detailed report, and rebuilds the MetaTrader results from your positions.
+- **Private by design.** Your trades stay in your browser. Nothing is uploaded unless you choose to connect GitHub, and then a second copy goes to a private repository in your own account.
+- **A real journal, not just a table.** Notes, tags, checklists, star ratings, custom fields and pasted screenshots for every position.
+- **Statistics that follow your filters.** Net profit, profit factor, win rate, max drawdown, Sharpe ratio, a balance curve, tag performance and a monthly profit/loss calendar.
+- **Free and open source.** MIT licensed, plain HTML/CSS/JS, no build step, no tracking, no ads.
+- **Bilingual.** Full English and Persian (RTL) interface, and notes support both languages with automatic direction.
+
+## Who it is for
+
+Forex, gold, index and CFD traders who use MetaTrader 4 or 5 and want to review their trades, find patterns in their mistakes and wins, and keep a private trading diary without paying for a subscription or handing their data to a third party. It works for demo, real and contest accounts.
 
 ## Quick start
-1. Open the site (or `index.html` from disk; no build step, no server).
+1. Open https://reevetra.github.io/ (or open `index.html` from disk; no build step, no server).
 2. Drop a MetaTrader 4/5 statement (`.html`, `.htm` or `.csv`) on the upload card.
 3. Press **Start review**, click a position and write your notes, tags, checklist and screenshots.
 4. Press **Save** (or `Ctrl + S`) to keep a copy on GitHub, or use **Menu > Export** for a file backup.
+
+### How to export a statement from MetaTrader
+- **MT5:** open the *Toolbox > History* tab, right-click, choose *Report > HTML*, and save the file.
+- **MT4:** open *Account History*, right-click, choose *Save as Detailed Report*, and save the HTML file.
+
+The menu names can differ slightly between MetaTrader builds. If a file is not recognised, export the *Detailed* report (HTML) or a CSV and try again.
+
+## FAQ
+
+**Is there a free trading journal for MT4 and MT5?**
+Yes. Reevetra is free, open source and works with both MetaTrader 4 and MetaTrader 5 statements.
+
+**Do I need to create an account?**
+No. Open the site, drop a statement and start journaling. GitHub sign-in is optional and only used for syncing.
+
+**Where is my data stored?**
+In your browser (`localStorage` and IndexedDB). If you connect GitHub, a second copy is saved to a private repository named `trade-journal-data` in your own GitHub account.
+
+**Can I use it on my phone or on several devices?**
+Yes. The site works on phones. To use more than one device, connect GitHub; changes are merged between devices, and you can always export your journal as a `.json` file.
+
+**Does it work offline?**
+You can open `index.html` from disk and use it without a server. GitHub sync needs the internet.
+
+**Does it support Persian (Farsi)?**
+Yes, the whole interface, the feature tour and the notes editor support Persian with right-to-left layout. See the [Persian README](README.fa.md).
+
+**Which brokers does it work with?**
+Any broker, because it reads the statement file MetaTrader itself produces.
+
+**Is it affiliated with MetaQuotes?**
+No. MetaTrader is a trademark of MetaQuotes Ltd. and Reevetra is an independent project. Nothing here is financial advice.
 
 ## Features page (`features.html`)
 `features.html` is a standalone landing page that explains the app with animated, interactive samples. It needs no
@@ -89,6 +145,9 @@ To enable **Connect GitHub** on your own deployment, follow `server-setup/SETUP-
 ```
 index.html          page markup (no inline CSS/JS)
 features.html       feature tour with live samples (standalone page)
+README.fa.md        Persian README
+robots.txt          crawler rules + sitemap link
+sitemap.xml         pages for search engines
 css/fonts.css       @font-face (Arad Regular + Bold, one font for the whole site)
 css/base.css        layout, core components, palette variables
 css/theme.css       palette, tiles, gallery, lightbox

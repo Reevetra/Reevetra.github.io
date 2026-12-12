@@ -3,6 +3,15 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.05
+- **Brand images**: `assets/img/social-preview.jpg` (1280x640 banner) is now the banner at the top of both READMEs and the Open Graph / Twitter large-card image in `index.html` and `features.html`, so shared links show a preview. The same file can be uploaded as the GitHub social preview.
+- Version bump to 1.05 on every file.
+
+## 1.04
+- **README rewritten for search**: `README.md` now opens with a keyword-rich description (trading journal for MetaTrader 4/5, MT4/MT5 journal, free and open source), why/who sections, how to export a statement and a FAQ. New **Persian README** `README.fa.md` (linked from the English one and back); same repository, no second repo needed.
+- **Search metadata**: new `<title>`, description, keywords, Open Graph/Twitter tags and `SoftwareApplication` JSON-LD in `index.html`; description, canonical and Open Graph tags in `features.html`; new `robots.txt` and `sitemap.xml`. The page title stays the search title until a statement is loaded (`SEO_TITLE` in `js/app.js`).
+- Version bump to 1.04 on every file (`js/version.js` and all `?v=`).
+
 ## 1.03
 - **New site font: Arad.** Vazirmatn was removed (`assets/fonts/Vazirmatn-*.woff2` and `licenses/Vazirmatn-OFL.txt` deleted) and replaced by `assets/fonts/Arad-Regular.woff2` and `Arad-Bold.woff2`. `css/fonts.css`, the font stacks in `components.css`, `base.css`, `theme.css`, `features.html` and the shared-view page (`js/share.js`, which also embeds the two Arad files) now use Arad.
 - **Only two weights across the whole project**: every `font-weight` is now 400 (Regular) or 700 (Bold); former 300/500 became 400 and 600/800 became 700.
