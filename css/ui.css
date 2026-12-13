@@ -54,7 +54,14 @@ html body .filters .search-box input,html body .filters .search-box input:hover,
 @media(min-width:651px){
   .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--panel) 45%,transparent)}
   .fgroup{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
-  .fg-find{flex:0 1 230px}.filters .fg-find .search-box{flex:1 1 auto;width:100%;min-width:0;max-width:none}
+  .fg-find{flex:none}
+  /* search is an icon button; hover or focus slides the field open beside it (it stays lit when it holds a query) */
+  .filters .fg-find .search-box{box-sizing:border-box;width:36px;height:34px;min-width:0;max-width:none;flex:none;padding:0 10px;gap:0;overflow:hidden;cursor:pointer;transition:width .22s ease,gap .22s ease,border-color .18s,background .18s}
+  .filters .fg-find .search-box input{width:0;flex:none;padding:0;opacity:0;transition:opacity .15s ease}
+  .filters .fg-find .search-box:hover,.filters .fg-find .search-box:focus-within{width:190px;gap:6px;cursor:text}
+  .filters .fg-find .search-box:hover input,.filters .fg-find .search-box:focus-within input{width:auto;flex:1;opacity:1}
+  .filters select.filter,.filters .btn:not(.filter-toggle){height:34px}
+  .filters .frange{height:34px}.filters .qr{height:34px;align-items:center}
   .filters .filter,.filters .btn{border-radius:10px}
   .frange{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:0 4px;transition:border-color .18s,background .18s}
   .frange:focus-within{border-color:color-mix(in srgb,var(--muted) 65%,var(--border))}
@@ -65,11 +72,19 @@ html body .filters .search-box input,html body .filters .search-box input:hover,
   .filters .frange.is-set .fdash{color:var(--text)}
 }
 @media(max-width:650px){.filters .fl-ico,.filters.open>.fl-ico{display:none}}
-/* filter bar on wide screens: one row from 1760px up (search pushed to the end); narrower: row 1 = selects + search at the end, row 2 = date range, quick ranges, clear */
+/* filter bar on wide screens: everything on one row from 1280px up (the selects give way a little when the search opens); narrower: row 1 = selects + search at the end, row 2 = date range, quick ranges, clear */
 @media(min-width:651px){
   .filters .fg-sel select.filter{min-width:96px;max-width:128px}
-  .filters .qr button{padding:6px 9px}
+  .filters .qr button{padding:6px 8px}
   .fg-find{margin-inline-start:auto}
 }
-@media(min-width:651px) and (max-width:1759px){.fg-find{order:2}.fg-date{order:3;flex:1 1 100%}}
+@media(min-width:651px) and (max-width:1279px){.fg-find{order:2}.fg-date{order:3;flex:1 1 100%}}
+@media(min-width:1280px){
+  .filters{flex-wrap:nowrap}
+  .fg-sel{flex:0 1 auto;flex-wrap:nowrap}
+  .filters .fg-sel select.filter{flex:0 1 128px;min-width:76px}
+  .fg-sel .btn,.fg-date{flex:none}
+  .fg-date{flex-wrap:nowrap}
+}
+@media(max-width:1499px){.filters .fl-ico{display:none}}
 @media(max-width:650px){.filters #clearFilters{order:2}}
