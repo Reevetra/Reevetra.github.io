@@ -2,7 +2,7 @@
 
 ![Reevetra: Review every trade. Keep your data.](assets/img/social-preview.jpg)
 
-# Reevetra (ری‌ویترا): ژورنال معاملاتی رایگان و متن‌باز برای متاتریدر ۴ و ۵
+# Reevetra (ریوِترا): ژورنال معاملاتی رایگان و متن‌باز برای متاتریدر ۴ و ۵
 
 [English](README.md) | **فارسی**
 
@@ -16,6 +16,7 @@
 نیازی به ساخت حساب و ثبت‌نام نیست و هیچ سروری معاملات شما را نمی‌بیند.
 
 - **سایت (همین حالا استفاده کنید):** https://reevetra.github.io/
+- **صفحه‌ی فارسی سایت:** https://reevetra.github.io/fa.html
 - **تور امکانات با نمونه‌های زنده:** https://reevetra.github.io/features.html
 - **سورس کد:** https://github.com/Reevetra/Reevetra.github.io
 - **زبان‌ها:** فارسی (راست‌به‌چپ) و انگلیسی، با تم تیره و روشن
@@ -113,7 +114,7 @@
 2. همه‌ی فایل‌های پروژه را در ریشه‌ی ریپو آپلود کنید (`index.html` باید در سطح بالا باشد؛ فایل `.nojekyll` باعث می‌شود گیتهاب فایل‌ها را همان‌طور که هستند سرو کند).
 3. در Settings > Pages، منبع را *Deploy from a branch* و شاخه را `main` و پوشه را `/ (root)` بگذارید. بعد از هر push، یکی دو دقیقه طول می‌کشد تا سایت به‌روز شود.
 
-برای فعال کردن **Connect GitHub** روی نسخه‌ی خودتان، راهنمای فارسی `server-setup/SETUP-FA.md` را دنبال کنید: یک OAuth App بسازید و Worker کوچک Cloudflare داخل `server-setup/oauth-worker/` را دیپلوی کنید. بدون آن هم برنامه با حافظه‌ی محلی کاملاً کار می‌کند.
+برای فعال کردن **Connect GitHub** روی نسخه‌ی خودتان، راهنمای فارسی `server-setup/SETUP-FA.md` (یا انگلیسی `server-setup/SETUP.md`) را دنبال کنید: یک OAuth App بسازید و Worker کوچک Cloudflare داخل `server-setup/oauth-worker/` را دیپلوی کنید. بدون آن هم برنامه با حافظه‌ی محلی کاملاً کار می‌کند.
 
 ## عیب‌یابی
 

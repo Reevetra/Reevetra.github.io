@@ -3,6 +3,23 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.08
+- **`server-setup/` guides in English and Persian**: new `SETUP.md` (English), rewritten `SETUP-FA.md` (Persian) and an index `README.md`. They only use placeholders (`YOUR-USERNAME`, `YOUR-WORKER-NAME`, ...): no real site address, Client ID or worker name. `oauth-worker/wrangler.toml` and the comments in `worker.js` are generic too. The owner's own publishing notes (publish.bat, token login) moved to `publish/PUBLISH-GUIDE-FA.md`, which git ignores.
+- **Persian brand name** is now written as ریوِترا everywhere (`fa.html`, `index.html` structured data, `README.fa.md`); the spelling without the vowel mark (ریوترا) is kept in the keywords and `alternateName` so both spellings are found.
+- Version bump to 1.08 on every file.
+
+## 1.07
+- **Faster start-up sync.** The journal folder's ETag is remembered after every pull. On start (and on every 20 s check) one small conditional request asks GitHub "did anything change?"; GitHub answers 304 and nothing else is downloaded (before: repo check + folder list, and a full download when changed). When something did change, the journal file and the image list are now fetched at the same time, and the repository is not re-checked more than once every 30 s. If the quick check fails for any reason, the old full path runs, so nothing can be missed. After a local save the stored ETag is ignored until the next full check.
+- **Timing tools**: type `rvTiming()` in the browser console (F12) to see html received, DOM ready, first render of local data and the cloud steps (set `localStorage['mt-journal-debug']='1'` to also log them live).
+- Both Arad font files are preloaded in `index.html` and `fa.html`.
+- Version bump to 1.07 on every file.
+
+## 1.06
+- **Persian landing page `fa.html`**: static Persian/RTL HTML (no JavaScript needed) so Google can index Persian text; own title, description, Open Graph and `SoftwareApplication` JSON-LD. Its "enter the app" buttons set the app language to Persian first.
+- `hreflang` links between `index.html` and `fa.html`, a footer link to `fa.html`, and both pages listed in `sitemap.xml` with alternates.
+- The Google Search Console verification meta tag is now part of `index.html` and `fa.html`.
+- Version bump to 1.06 on every file.
+
 ## 1.05
 - **Brand images**: `assets/img/social-preview.jpg` (1280x640 banner) is now the banner at the top of both READMEs and the Open Graph / Twitter large-card image in `index.html` and `features.html`, so shared links show a preview. The same file can be uploaded as the GitHub social preview.
 - Version bump to 1.05 on every file.

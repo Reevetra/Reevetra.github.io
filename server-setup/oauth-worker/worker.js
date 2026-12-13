@@ -1,5 +1,5 @@
 /**
- * Reevetra OAuth Worker: ONLY exchanges a GitHub OAuth "code" for an access token.
+ * OAuth Worker for the journal app: ONLY exchanges a GitHub OAuth "code" for an access token.
  * It stores nothing and never sees your journal. All data goes browser <-> api.github.com.
  *
  *   POST /token   body: { code }   ->  { access_token, scope } | { error }
@@ -8,7 +8,7 @@
  * Bindings (set in wrangler.toml / dashboard):
  *   GITHUB_CLIENT_ID      (var)
  *   GITHUB_CLIENT_SECRET  (secret)
- *   ALLOWED_ORIGIN        (var)  e.g. https://reevetra.github.io  (comma-separate to add http://localhost:8000)
+ *   ALLOWED_ORIGIN        (var)  e.g. https://YOUR-USERNAME.github.io  (comma-separate to add http://localhost:8000)
  */
 const CODE_RE = /^[A-Za-z0-9_-]{10,64}$/;
 
@@ -45,7 +45,7 @@ export default {
 
       const r = await fetch('https://github.com/login/oauth/access_token', {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'reevetra-worker' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'journal-oauth-worker' },
         body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
       });
       const j = await r.json().catch(() => ({}));

@@ -144,7 +144,7 @@ Repository `Reevetra/Reevetra.github.io` (root = this folder), Pages source = De
 ## 16. Versioning and publishing
 - Every change bumps `APP_VERSION` in `js/version.js` by 0.01 (bigger changes bump more), the `?v=` on every CSS/JS/favicon tag in `index.html` and `features.html` (and on the font URLs in `css/fonts.css`), and adds a `docs/CHANGELOG.md` entry.
 - Deploy: push to `Reevetra/Reevetra.github.io`; GitHub Pages serves the `main` branch root. Windows helpers all live in the `publish/` folder, which is git-ignored and never uploaded: `publish-login.bat` (save token once), `publish.bat` (stage, commit with the version, push; log in `publish-log.txt`; sign-in: `publish-user.txt` + encrypted `publish-token.dat`, read by `publish-auth.ps1`). `publish.bat` also removes any publish file that an older version had pushed to the repository root.
-- OAuth for sync: `server-setup/SETUP-FA.md` (guide) and `server-setup/oauth-worker/` (Cloudflare Worker + `wrangler.toml`).
+- OAuth for sync: `server-setup/SETUP.md` (English guide) and `server-setup/SETUP-FA.md` (Persian guide) and `server-setup/oauth-worker/` (Cloudflare Worker + `wrangler.toml`).
 
 ## 17. Manual test checklist (before publishing)
 1. Upload an MT5 and an MT4 statement; check account, balance and position count.

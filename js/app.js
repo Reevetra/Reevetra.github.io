@@ -27,7 +27,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lightbox').clas
 function checkBackup(){const KS='mt-journal-first-use',KZ='mt-journal-backup-snooze',has=Object.values(journals).some(j=>j.touched);if(!has)return;if(!localStorage.getItem(KS))localStorage.setItem(KS,String(Date.now()));const ref=+localStorage.getItem(KEXP)||+localStorage.getItem(KS),days=Math.floor((Date.now()-ref)/864e5);if(days<14||Date.now()<+(localStorage.getItem(KZ)||0))return;$('backupText').textContent=localStorage.getItem(KEXP)?`It has been ${days} days since your last backup.`:`You have not exported your journal yet (${days} days of notes).`;$('backupBar').classList.remove('hidden')}
 $('backupNow').onclick=()=>exportJournal();$('backupLater').onclick=()=>{localStorage.setItem('mt-journal-backup-snooze',String(Date.now()+3*864e5));$('backupBar').classList.add('hidden')};
 setTheme(localStorage.getItem(THEME)||'dark');hydrateIcons();
-load();tagSyncOnce();renderAll();checkBackup();try{navigator.storage?.persist?.()}catch(e){}imgMigrate().catch(()=>{}).then(cloudInit);
+tmark('app-start');load();tagSyncOnce();renderAll();tmark('local-data-rendered');checkBackup();try{navigator.storage?.persist?.()}catch(e){}imgMigrate().catch(()=>{}).then(cloudInit);
 /* Sticky sidebar: when taller than the viewport it follows the scroll direction (down -> its bottom shows, up -> its top shows). */
 (function () {
   const s = $('sidecol'); if (!s) return;

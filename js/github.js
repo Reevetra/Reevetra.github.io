@@ -30,11 +30,12 @@ async function ghApi(method, path, body, opt = {}) {
   try {
     const r = await fetch('https://api.github.com' + path, {
       method, signal: ctl.signal, body: body ? JSON.stringify(body) : undefined,
-      headers: { Authorization: 'Bearer ' + gh.token, Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) }
+      headers: { Authorization: 'Bearer ' + gh.token, Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}), ...(opt.ifNoneMatch ? { 'If-None-Match': opt.ifNoneMatch } : {}) }
     });
     if (opt.raw && r.ok) return { status: r.status, ok: true, res: r };
+    if (r.status === 304) return { status: 304, ok: false, json: null, etag: r.headers.get('ETag') || '' };   // "nothing changed" answer to a conditional request (fast, and not counted against the API limit)
     let j = null; try { j = await r.json(); } catch (e) { }
-    return { status: r.status, ok: r.ok, json: j };
+    return { status: r.status, ok: r.ok, json: j, etag: r.headers.get('ETag') || '' };
   } finally { clearTimeout(to); }
 }
 function ghFail(r) {
@@ -42,8 +43,10 @@ function ghFail(r) {
   throw Error((r.json && r.json.message) || 'GitHub answered ' + r.status);
 }
 async function ghPool(items, n, fn) { const q = [...items]; await Promise.all(Array.from({ length: Math.min(n, q.length) }, async () => { while (q.length) await fn(q.shift()); })); }
+let ghRepoOkAt = 0;   // the repository was checked a moment ago: do not ask GitHub again for every step of one start-up
 async function ghEnsureRepo() {
-  if (gh.repo) { const r = await ghApi('GET', '/repos/' + gh.repo); if (r.ok) { gh.branch = r.json.default_branch || gh.branch; return; } if (r.status === 401) ghFail(r); gh.repo = ''; gh.sha = ''; }
+  if (gh.repo && Date.now() - ghRepoOkAt < 30000) return;
+  if (gh.repo) { const r = await ghApi('GET', '/repos/' + gh.repo); if (r.ok) { gh.branch = r.json.default_branch || gh.branch; ghRepoOkAt = Date.now(); return; } if (r.status === 401) ghFail(r); gh.repo = ''; gh.sha = ''; }
   const full = gh.login + '/' + GH_REPO;
   let r = await ghApi('GET', '/repos/' + full);
   if (r.status === 404) {
@@ -51,7 +54,7 @@ async function ghEnsureRepo() {
     if (!r.ok) ghFail(r);
   } else if (!r.ok) ghFail(r);
   if (!r.json.private) throw Error(`The repository ${full} exists but is public. Make it private (or delete it) and try again`);
-  gh.repo = r.json.full_name; gh.branch = r.json.default_branch || 'main'; saveGh();
+  gh.repo = r.json.full_name; gh.branch = r.json.default_branch || 'main'; ghRepoOkAt = Date.now(); saveGh();
 }
 /* ---------- big journals: data.json may hold {"format":"gzip-base64","data":"..."} (read always, written above GH_GZ_AT characters) ---------- */
 const GH_GZ_AT = 8 * 1024 * 1024;
@@ -82,7 +85,16 @@ async function ghDir(path) {
   const r = await ghApi('GET', rp(`/contents/${path}?ref=${encodeURIComponent(gh.branch)}`));
   if (r.status === 404) return null;
   if (!r.ok) ghFail(r);
-  return Array.isArray(r.json) ? r.json : [];
+  const list = Array.isArray(r.json) ? r.json : []; list.tag = r.etag || '';   // list.tag: the folder's ETag, used to ask "did anything change?" cheaply next time
+  return list;
+}
+/* Quick check: has the journal folder on GitHub changed since this device last matched it? One small request, answered 304 when nothing changed. */
+async function ghQuickUnchanged() {
+  if (!ghOn() || !gh.repo || !gh.sha || !gh.etag || gh.etagSha !== gh.sha || !meta.id) return false;
+  try {
+    const r = await ghApi('GET', rp(`/contents/journals/${meta.id}?ref=${encodeURIComponent(gh.branch)}`), null, { ifNoneMatch: gh.etag, timeout: 20000 });
+    return r.status === 304;
+  } catch (e) { return false; }
 }
 async function ghBlob(sha) { const r = await ghApi('GET', rp('/git/blobs/' + sha), null, { raw: true }); if (!r.ok) ghFail(r); return r.res; }
 const ghB64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.onerror = () => rej(f.error); f.readAsDataURL(blob); });
@@ -185,7 +197,7 @@ async function ghStartLogin() {
   if (!/^https?:$/.test(location.protocol)) { notify('GitHub sign-in needs the site to be opened from its https address, not from a file'); return; }
   let cid = GH_CLIENT_ID;
   if (!cid) { try { cid = (await (await fetch(GH_WORKER + '/health')).json()).client_id || ''; } catch (e) { } }
-  if (!cid) { notify('The sign-in Worker is not reachable or not configured yet (see server-setup/SETUP-FA.md)'); return; }
+  if (!cid) { notify('The sign-in Worker is not reachable or not configured yet (see server-setup/SETUP.md)'); return; }
   const st = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
   try { sessionStorage.setItem(KGSTATE, st); } catch (e) { notify('Your browser blocks session storage; sign-in cannot continue'); return; }
   location.href = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({ client_id: cid, redirect_uri: location.origin + '/', scope: 'repo', state: st });
@@ -316,26 +328,27 @@ async function cloudPush({ silent = false, force = false, _n = 0 } = {}) {
 }
 async function cloudPull({ silent = false, replace = false, id = meta.id, keepDirty = false, mirror = false, adopt = false } = {}) {
   if (!ghOn()) { openGhSettings(); return false; }
-  if (gbusy) return false; gbusy = true; renderSync();
+  if (gbusy) return false; gbusy = true; renderSync(); tmark('cloud-pull-start');
   const keep = { a: accounts, t: allTrades, j: journals, m: { ...meta } };
   try {
     await ghEnsureRepo();
-    const base = 'journals/' + id, dir = await ghDir(base), f = (dir || []).find(x => x.name === 'data.json');
+    const base = 'journals/' + id, dir = await ghDir(base), tag = dir ? dir.tag : '', f = (dir || []).find(x => x.name === 'data.json');
     if (!f) {
       if (id === meta.id && gh.sha && !replace) { gbusy = false; return await ghRemoteGone(); }   // it was on GitHub before and now it is gone: deleted on another device
       if (!silent) notify('Nothing saved on GitHub yet for this journal'); return false;
     }
     if (adopt) { meta.id = id; gh.sha = ''; }   // this device joins the GitHub journal: same id from now on
-    if (!replace && id === meta.id && f.sha === gh.sha) { gstate = 'ok'; gh.last = Date.now(); saveGh(); if (!silent) notify('Already up to date'); return true; }
+    if (!replace && id === meta.id && f.sha === gh.sha) { gstate = 'ok'; gh.last = Date.now(); gh.etag = tag; gh.etagSha = gh.sha; saveGh(); if (!silent) notify('Already up to date'); return true; }
     let mirrored = false; if (mirror && !replace && id === meta.id && !gh.dirty) { replace = true; mirrored = true; }   // nothing unsaved here: GitHub wins, this device just becomes a copy of it
-    const data = await ghGzRead(JSON.parse(await (await ghBlob(f.sha)).text()));
-    const imgs = new Map(((await ghDir(base + '/img')) || []).map(x => [x.name, x.sha]));
+    const [rawTxt, imgDir] = await Promise.all([ghBlob(f.sha).then(r => r.text()), ghDir(base + '/img')]);   // the journal file and the image list are fetched at the same time
+    const data = await ghGzRead(JSON.parse(rawTxt));
+    const imgs = new Map((imgDir || []).map(x => [x.name, x.sha]));
     for (const [n, sha] of imgs) ghImgIndex.set(n, sha); sanitizePayload(data);
     const wasDirty = gh.dirty;
     if (replace) { accounts = []; allTrades = []; journals = {}; selected = null; meta = { ...meta, id, title: 'My trade journal', titleAt: 0, del: { accounts: {}, notes: {} } }; }
     let msg; try { msg = ingestPayload(data, { sync: replace || id === meta.id }); } catch (e) { accounts = keep.a; allTrades = keep.t; journals = keep.j; meta = keep.m; applyScope(); throw e; }
     saveMeta(); gh.last = Date.now(); clearTimeout(gtimer); gstate = 'ok';
-    if (id === meta.id) gh.sha = f.sha;
+    if (id === meta.id) { gh.sha = f.sha; gh.etag = tag; gh.etagSha = f.sha; }
     gh.dirty = replace ? false : (wasDirty || keepDirty || id !== meta.id);
     saveGh();
     if (gh.dirty && gh.auto && !keepDirty) gtimer = setTimeout(() => cloudPush({ silent: true }), 3000);
@@ -346,7 +359,7 @@ async function cloudPull({ silent = false, replace = false, id = meta.id, keepDi
     else if (!keepDirty) notify('Updated from GitHub (another device)');
     return true;
   } catch (e) { if (adopt && meta.id === id && keep.m.id !== id) { meta = keep.m; saveMeta(); } gstate = 'error'; gerr = ghMsg(e); if (!silent) notify('Restore failed: ' + gerr); return false; }
-  finally { gbusy = false; renderSync(); }
+  finally { gbusy = false; renderSync(); tmark('cloud-pull-end'); }
 }
 async function ghListJournals() {
   const list = [];
@@ -428,19 +441,23 @@ function openGhSettings() {
 /* ----- life cycle ----- */
 async function cloudInit() {
   ['mt-journal-cloud-v1', 'mt-journal-remote-v1', 'mt-journal-remote-sent-v1'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });   // leftovers of the Cloudflare version
-  renderSync();
+  renderSync(); tmark('cloud-init-start');
   await ghHandleCallback(); renderSync();
   if (!ghOn()) return;
   if (!gh.sha) await ghSettle();   // not synced yet on this device: join the journal that is on GitHub
-  await cloudPull({ silent: true, keepDirty: gh.dirty, mirror: true });   // GitHub first: on every start this device is made to match GitHub (unsaved changes on this device are kept and merged instead)
+  if (await ghQuickUnchanged()) { gstate = 'ok'; gh.last = Date.now(); saveGh(); renderSync(); tmark('cloud-unchanged'); }   // nothing new on GitHub: one tiny request and we are done
+  else await cloudPull({ silent: true, keepDirty: gh.dirty, mirror: true });   // GitHub changed: this device is made to match it (unsaved changes on this device are kept and merged instead)
   if (gh.auto && gh.dirty) cloudPush({ silent: true });
+  tmark('cloud-init-end');
 }
 /* live sync between devices: look for changes made elsewhere, merge them, and save our own */
 const ghTyping = () => { const e = document.activeElement; return !!(e && e !== document.body && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) && !e.closest('#syncDD, .dlg')); };
 async function ghPoll() {
   if (!ghOn() || gbusy || document.hidden || !gh.repo || ghTyping()) return;
   try {
-    const f = ((await ghDir('journals/' + meta.id)) || []).find(x => x.name === 'data.json');
+    if (await ghQuickUnchanged()) { if (gh.auto && gh.dirty && !gtimer && !gbusy) cloudPush({ silent: true }); return; }
+    const dir = await ghDir('journals/' + meta.id), f = (dir || []).find(x => x.name === 'data.json');
+    if (f && f.sha === gh.sha && dir.tag && gh.etag !== dir.tag) { gh.etag = dir.tag; gh.etagSha = gh.sha; saveGh(); }   // remember this folder state so the next check can be the quick one
     if (!f && gh.sha) { if (ghTyping() || gbusy) return; await cloudPull({ silent: true, keepDirty: gh.dirty }); return; }   // journal gone from GitHub
     if (f && f.sha !== gh.sha) { if (ghTyping() || gbusy) return; await cloudPull({ silent: true, keepDirty: gh.dirty }); if (gh.auto && gh.dirty) await cloudPush({ silent: true }); }
     else if (gh.auto && gh.dirty && !gtimer && !gbusy) cloudPush({ silent: true });

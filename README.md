@@ -15,6 +15,7 @@ checklists, ratings and screenshots, read your trading statistics, and share a r
 No account, no sign-up, no server that sees your trades.
 
 - **Live site (use it now):** https://reevetra.github.io/
+- **Persian landing page:** https://reevetra.github.io/fa.html
 - **Feature tour with live demos:** https://reevetra.github.io/features.html
 - **Source code:** https://github.com/Reevetra/Reevetra.github.io
 - **Languages:** English and Persian / Farsi (RTL), dark and light themes
@@ -139,7 +140,7 @@ Every statement is read for its account number, broker, server, currency and lev
 
 On Windows you can double-click `publish/publish.bat` to push this folder; run `publish/publish-login.bat` once first: it asks for your GitHub username and a token (classic, box `repo`), checks that the account can push, and saves them on this computer (token encrypted for your Windows user, both files ignored by git). No browser sign-in is needed. Progress is written to `publish/publish-log.txt`. The whole `publish/` folder is ignored by git and is never uploaded to GitHub.
 
-To enable **Connect GitHub** on your own deployment, follow `server-setup/SETUP-FA.md` (Persian guide): create an OAuth App and deploy the tiny Cloudflare Worker in `server-setup/oauth-worker/`. Without it the app works fully with local storage only.
+To enable **Connect GitHub** on your own deployment, follow `server-setup/SETUP.md` (English) or `server-setup/SETUP-FA.md` (Persian): create an OAuth App and deploy the tiny Cloudflare Worker in `server-setup/oauth-worker/`. Without it the app works fully with local storage only.
 
 ## Structure
 ```
@@ -179,7 +180,7 @@ js/i18n.js          English / Persian translation of the app
 js/features-i18n.js Persian (RTL) translation of features.html
 js/app.js           wiring: upload flow, menus, theme, compact header, init
 assets/             fonts (Arad), favicon, vendor/purify.min.js
-server-setup/       guide + Cloudflare Worker that exchanges the OAuth code for a token (stores nothing)
+server-setup/       guides (SETUP.md, SETUP-FA.md) + Cloudflare Worker that exchanges the OAuth code for a token (stores nothing)
 docs/BLUEPRINT.md   architecture, data model, flows
 docs/CHANGELOG.md   version history
 .nojekyll           tells GitHub Pages to serve the files as they are
