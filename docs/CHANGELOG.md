@@ -3,6 +3,11 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.09
+- Collapsible sidebar (desktop), bottom tab bar and menu sheet (phone), light and dark themes, RTL.
+- Performance breakdown by session and holding time.
+- Daily diary (note + good/bad day) and a Playbook, saved and synced with the journal.
+
 ## 1.08
 - **`server-setup/` guides in English and Persian**: new `SETUP.md` (English), rewritten `SETUP-FA.md` (Persian) and an index `README.md`. They only use placeholders (`YOUR-USERNAME`, `YOUR-WORKER-NAME`, ...): no real site address, Client ID or worker name. `oauth-worker/wrangler.toml` and the comments in `worker.js` are generic too. The owner's own publishing notes (publish.bat, token login) moved to `publish/PUBLISH-GUIDE-FA.md`, which git ignores.
 - **Persian brand name** is now written as ریوِترا everywhere (`fa.html`, `index.html` structured data, `README.fa.md`); the spelling without the vowel mark (ریوترا) is kept in the keywords and `alternateName` so both spellings are found.

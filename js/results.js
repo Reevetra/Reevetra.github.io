@@ -116,17 +116,31 @@ function groupBy(list, keyFn, order) {
   const m = new Map(); list.forEach(t => { const k = keyFn(t); const r = m.get(k) || { k, n: 0, w: 0, net: 0 }; r.n++; r.net += t.net; if (t.net > 0) r.w++; m.set(k, r); });
   return [...m.values()].sort(order);
 }
+const SESSIONS = ['Asia', 'London', 'London + New York', 'New York'];
+const HOLDS = ['Under 5 min', '5–30 min', '30 min – 2 h', '2–8 h', '8–24 h', 'Over 1 day', 'Unknown'];
+const KTZ = 'mt-journal-server-utc';
+const serverUtc = () => { const v = localStorage.getItem(KTZ); return v === null ? 2 : +v; };
+/* approximate windows in UTC, daylight saving is not applied */
+function sessionOf(t) { const h = (+t.open.slice(11, 13) - serverUtc() + 24) % 24; return SESSIONS[h >= 7 && h < 12 ? 1 : h >= 12 && h < 16 ? 2 : h >= 16 && h < 21 ? 3 : 0]; }
+function holdOf(t) { const m = (tms(t.close) - tms(t.open)) / 60000; if (!(m >= 0)) return HOLDS[6]; return HOLDS[m < 5 ? 0 : m < 30 ? 1 : m < 120 ? 2 : m < 480 ? 3 : m < 1440 ? 4 : 5]; }
 function renderInsights() {
+  window.renderDiary?.();
   const el = $('insightsPanel'); if (!el) return; if (!trades.length) { el.innerHTML = ''; return; }
   const defs = {
     symbol: { l: 'Symbol', f: t => t.symbol, o: (a, b) => b.net - a.net },
     weekday: { l: 'Weekday', f: t => { const d = t.open.slice(0, 10).split('.').map(Number); return DAYS[new Date(d[0], d[1] - 1, d[2]).getDay()]; }, o: (a, b) => (DAYS.indexOf(a.k) + 6) % 7 - (DAYS.indexOf(b.k) + 6) % 7 },
     hour: { l: 'Hour (server time)', f: t => t.open.slice(11, 13) + ':00', o: (a, b) => a.k < b.k ? -1 : 1 },
+    session: { l: 'Session', f: t => sessionOf(t), o: (a, b) => SESSIONS.indexOf(a.k) - SESSIONS.indexOf(b.k) },
+    hold: { l: 'Holding time', f: t => holdOf(t), o: (a, b) => HOLDS.indexOf(a.k) - HOLDS.indexOf(b.k) },
     side: { l: 'Direction', f: t => t.side === 'BUY' ? 'Buy' : 'Sell', o: (a, b) => b.net - a.net }
   };
   if (!defs[insightTab]) insightTab = 'symbol';
   const rows = groupBy(trades, defs[insightTab].f, defs[insightTab].o), mx = Math.max(1, ...rows.map(r => Math.abs(r.net)));
   el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('pie-chart', 15)}Performance breakdown</h3><div class="sub">Where your money is made and lost · by open time</div></div><div class="seg-tabs" role="tablist">${Object.entries(defs).map(([k, d]) => `<button role="tab" class="${k === insightTab ? 'on' : ''}" data-tab="${k}" aria-selected="${k === insightTab}">${d.l.split(' ')[0]}</button>`).join('')}</div></div>
 <div class="ins-list">${rows.map(r => `<div class="ins-row"><span class="ins-k">${esc(r.k)}</span><span class="ins-bar"><i class="${r.net >= 0 ? 'p' : 'n'}" style="width:${Math.abs(r.net) / mx * 100}%"></i></span><span class="ins-n">${r.n} trade${r.n > 1 ? 's' : ''} · ${Math.round(r.w / r.n * 100)}% win</span><b class="${r.net >= 0 ? 'positive' : 'negative'}">${sgn(+r.net.toFixed(2))}</b></div>`).join('')}</div>`;
+  if (insightTab === 'session') {
+    el.insertAdjacentHTML('beforeend', `<label class="dy-tz"><span>Broker server time (UTC offset)</span><select class="filter" id="tzSel">${[-5, -4, 0, 1, 2, 3, 4].map(v => `<option value="${v}"${v === serverUtc() ? ' selected' : ''}>UTC${v < 0 ? v : '+' + v}</option>`).join('')}</select></label>`);
+    $('tzSel').onchange = e => { localStorage.setItem(KTZ, e.target.value); renderInsights(); };
+  }
   el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { insightTab = b.dataset.tab; renderInsights(); });
 }
