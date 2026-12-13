@@ -65,7 +65,7 @@ function resultGroups(m, rep) {
   const run = (x, a) => x ? (a === 'n' ? `${x.n} (${money(x.sum)})` : `${money(x.sum)} (${x.n})`) : '0';
   return [
     { title: 'Profit & efficiency', ic: 'dollar-sign', items: [
-      c('Total Net Profit', money(m.net), { cls: pn(m.net), keys: ['totalnetprofit'] }), c('Gross Profit', money(m.gp), { cls: 'positive' }), c('Gross Loss', money(m.gl), { cls: 'negative' }),
+      c(plBasis === 'gross' ? 'Total Gross Result' : 'Total Net Profit', money(m.net), { cls: pn(m.net), keys: ['totalnetprofit'] }), c('Gross Profit', money(m.gp), { cls: 'positive' }), c('Gross Loss', money(m.gl), { cls: 'negative' }),
       c('Profit Factor', f2(m.pf) ?? '—'), c('Expected Payoff', money(m.mean), { cls: pn(m.mean) }), c('Recovery Factor', f2(m.rf) ?? '—'),
       c('Sharpe Ratio', f2(m.sharpe)), c('Z-Score', m.z == null ? '—' : `${m.z.toFixed(2)} (${m.zc.toFixed(2)}%)`),
       c('AHPR', m.ahpr == null ? '—' : `${m.ahpr.toFixed(4)} (${((m.ahpr - 1) * 100).toFixed(2)}%)`), c('GHPR', m.ghpr == null ? '—' : `${m.ghpr.toFixed(4)} (${((m.ghpr - 1) * 100).toFixed(2)}%)`),
@@ -105,7 +105,7 @@ function renderResults() {
   const row = it => `<div class="res-row"><dt${it.tip ? ` title="${esc(it.tip)}"` : ''}>${esc(it.label)}${it.rep && it.v ? term : ''}</dt><dd class="${it.v == null ? 'na' : it.cls || ''}">${it.v == null ? '—' : esc(it.v)}</dd></div>`;
   const card = (t, ic, items) => `<div class="res-card"><h4>${icon(ic, 14)}${esc(t)}</h4><dl>${items.join('')}</dl></div>`;
   const label = scope === 'all' ? (accounts.length > 1 ? `all ${accounts.length} statements` : 'all positions') : (activeAccount() ? accLabel(activeAccount()) : 'all positions');
-  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('bar-chart', 15)}Results · MetaTrader</h3><div class="sub">${m.n} closed positions · ${esc(label)} · net of commission &amp; swap${rep.length ? ` · ${term} read from the statement` : ''}</div></div><div class="actions"><button class="btn" id="resToggle" aria-expanded="${open}">${icon(open ? 'chevron-down' : 'chevron-right', 14)}<span>${open ? 'Hide' : 'Show'}</span></button></div></div>`
+  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('bar-chart', 15)}Results · MetaTrader</h3><div class="sub">${m.n} closed positions · ${esc(label)} · ${plBasis === 'gross' ? 'before commission &amp; swap' : 'net of commission &amp; swap'}${rep.length ? ` · ${term} read from the statement` : ''}</div></div><div class="actions"><button class="btn" id="resToggle" aria-expanded="${open}">${icon(open ? 'chevron-down' : 'chevron-right', 14)}<span>${open ? 'Hide' : 'Show'}</span></button></div></div>`
     + (open ? `<div class="res-grid">${groups.map(g => card(g.title, g.ic, g.items.map(row))).join('')}${extra.length ? card('Also in the MetaTrader report', 'file-text', extra.map(([l, v]) => `<div class="res-row"><dt>${esc(l)}${term}</dt><dd>${esc(v)}</dd></div>`)) : ''}</div>` : '');
   $('resToggle').onclick = () => { localStorage.setItem(KRES, open ? '0' : '1'); renderResults(); };
 }
@@ -123,24 +123,51 @@ const serverUtc = () => { const v = localStorage.getItem(KTZ); return v === null
 /* approximate windows in UTC, daylight saving is not applied */
 function sessionOf(t) { const h = (+t.open.slice(11, 13) - serverUtc() + 24) % 24; return SESSIONS[h >= 7 && h < 12 ? 1 : h >= 12 && h < 16 ? 2 : h >= 16 && h < 21 ? 3 : 0]; }
 function holdOf(t) { const m = (tms(t.close) - tms(t.open)) / 60000; if (!(m >= 0)) return HOLDS[6]; return HOLDS[m < 5 ? 0 : m < 30 ? 1 : m < 120 ? 2 : m < 480 ? 3 : m < 1440 ? 4 : 5]; }
+function periodBody(mode) {
+  const G = groupPeriods(trades, mode, -1), rows = G.map(g => { const st = computeStats(g.rows, 0), sm = sumsOf(g.rows); return { g, st, sm, n: g.rows.length, net: sm.pl }; });
+  const mx = Math.max(1, ...rows.map(r => Math.abs(r.net))), tot = rows.reduce((a, r) => a + r.net, 0), pos = rows.filter(r => r.net > 0).length;
+  const best = rows.reduce((m, r) => (!m || r.net > m.net ? r : m), null), worst = rows.reduce((m, r) => (!m || r.net < m.net ? r : m), null);
+  const k = (a, b, c = '') => `<div class="pk"><span>${a}</span><b class="${c}" dir="ltr">${b}</b></div>`, cl = v => (v >= 0 ? 'positive' : 'negative');
+  const lbl = r => `${r.g.p.label}${r.g.p.range ? ' · ' + r.g.p.range : ''}`;
+  const sum = `<div class="per-sum">${k(tx('Periods', 'دوره‌ها'), rows.length)}${k(tx('Profitable periods', 'دوره‌های سودده'), `${pos} (${rows.length ? Math.round(pos / rows.length * 100) : 0}%)`)}${k(tx('Best period', 'بهترین دوره'), best ? sgn(+best.net.toFixed(2)) : '—', best ? cl(best.net) : '')}${k(tx('Worst period', 'بدترین دوره'), worst ? sgn(+worst.net.toFixed(2)) : '—', worst ? cl(worst.net) : '')}${k(tx('Average per period', 'میانگین هر دوره'), rows.length ? sgn(+(tot / rows.length).toFixed(2)) : '—', cl(tot))}${k(tx('Positions per period', 'پوزیشن در هر دوره'), rows.length ? (trades.length / rows.length).toFixed(1) : '—')}</div>`;
+  const asc = [...rows].reverse().slice(-26);
+  const chart = `<div class="pc" dir="ltr">${asc.map(r => `<span class="pc-c" title="${esc(lbl(r) + ' · ' + sgn(+r.net.toFixed(2)))}"><i class="${r.net >= 0 ? 'p' : 'n'}" style="--h:${(Math.abs(r.net) / mx).toFixed(3)}"></i></span>`).join('')}</div><div class="pc-ax" dir="ltr"><span>${esc(asc[0] ? asc[0].g.p.label : '')}</span><span>${esc(asc.length > 1 ? asc[asc.length - 1].g.p.label : '')}</span></div>`;
+  const list = rows.map(r => `<div class="ins-row per"><span class="ins-k"><b>${esc(r.g.p.label)}</b>${r.g.p.range ? `<small>${esc(r.g.p.range)}</small>` : ''}</span><span class="ins-bar"><i class="${r.net >= 0 ? 'p' : 'n'}" style="width:${Math.abs(r.net) / mx * 100}%"></i></span><span class="ins-n">${tx(`${r.n} trade${r.n > 1 ? 's' : ''} · ${Math.round(r.sm.w / r.n * 100)}% win · PF ${r.st.gl ? r.st.pf.toFixed(2) : r.st.gp > 0 ? '∞' : '—'}`, `${r.n} معامله · ${Math.round(r.sm.w / r.n * 100)}٪ برد · PF ${r.st.gl ? r.st.pf.toFixed(2) : r.st.gp > 0 ? '∞' : '—'}`)}<small dir="ltr">${tx('Gross', 'ناخالص')} ${money(r.sm.gross)} · ${tx('Costs', 'هزینه')} ${money(r.sm.costs)}</small></span><b class="${cl(r.net)}">${sgn(+r.net.toFixed(2))}</b></div>`).join('');
+  return `${sum}<div class="per-chart">${chart}</div><div class="ins-list">${list}</div>`;
+}
 function renderInsights() {
   window.renderDiary?.();
   const el = $('insightsPanel'); if (!el) return; if (!trades.length) { el.innerHTML = ''; return; }
   const defs = {
     symbol: { l: 'Symbol', f: t => t.symbol, o: (a, b) => b.net - a.net },
+    strategy: { l: 'Strategy', f: t => { const s = stratOf(t); return s ? s.id : ''; }, o: (a, b) => b.net - a.net, label: k => { const s = k ? sgById(k) : null; return s ? `<i class="sg-dot" style="--c:${esc(s.color)}"></i><span class="sg-user">${esc(s.name)}</span>` : `<span>${esc(sgNone())}</span>`; } },
     weekday: { l: 'Weekday', f: t => { const d = t.open.slice(0, 10).split('.').map(Number); return DAYS[new Date(d[0], d[1] - 1, d[2]).getDay()]; }, o: (a, b) => (DAYS.indexOf(a.k) + 6) % 7 - (DAYS.indexOf(b.k) + 6) % 7 },
     hour: { l: 'Hour (server time)', f: t => t.open.slice(11, 13) + ':00', o: (a, b) => a.k < b.k ? -1 : 1 },
     session: { l: 'Session', f: t => sessionOf(t), o: (a, b) => SESSIONS.indexOf(a.k) - SESSIONS.indexOf(b.k) },
     hold: { l: 'Holding time', f: t => holdOf(t), o: (a, b) => HOLDS.indexOf(a.k) - HOLDS.indexOf(b.k) },
-    side: { l: 'Direction', f: t => t.side === 'BUY' ? 'Buy' : 'Sell', o: (a, b) => b.net - a.net }
+    side: { l: 'Direction', f: t => t.side === 'BUY' ? 'Buy' : 'Sell', o: (a, b) => b.net - a.net },
+    taggroup: { l: 'Tag group', tab: 'Tag group', f: t => t._g, o: (a, b) => b.net - a.net, label: k => { const g = (window.tgList?.() || []).find(x => x.id === k); return g ? `<i class="sg-dot" style="--c:${esc(g.color)}"></i><span class="sg-user">${esc(g.name)}</span>` : `<span>${tx('No group', 'بدون گروه')}</span>`; } },
+    week: { l: 'Week', period: 'week' },
+    month: { l: 'Month', period: 'month' }
   };
   if (!defs[insightTab]) insightTab = 'symbol';
-  const rows = groupBy(trades, defs[insightTab].f, defs[insightTab].o), mx = Math.max(1, ...rows.map(r => Math.abs(r.net)));
-  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('pie-chart', 15)}Performance breakdown</h3><div class="sub">Where your money is made and lost · by open time</div></div><div class="seg-tabs" role="tablist">${Object.entries(defs).map(([k, d]) => `<button role="tab" class="${k === insightTab ? 'on' : ''}" data-tab="${k}" aria-selected="${k === insightTab}">${d.l.split(' ')[0]}</button>`).join('')}</div></div>
-<div class="ins-list">${rows.map(r => `<div class="ins-row"><span class="ins-k">${esc(r.k)}</span><span class="ins-bar"><i class="${r.net >= 0 ? 'p' : 'n'}" style="width:${Math.abs(r.net) / mx * 100}%"></i></span><span class="ins-n">${r.n} trade${r.n > 1 ? 's' : ''} · ${Math.round(r.w / r.n * 100)}% win</span><b class="${r.net >= 0 ? 'positive' : 'negative'}">${sgn(+r.net.toFixed(2))}</b></div>`).join('')}</div>`;
+  const d = defs[insightTab], per = !!d.period, gl = plBasis === 'gross';
+  const sub = per ? tx(`Result of every ${d.period} · by ${dateBasis} time · ${gl ? 'gross' : 'net'}`, `نتیجه‌ی هر ${d.period === 'week' ? 'هفته' : 'ماه'} · بر اساس زمان ${dateBasis === 'close' ? 'خروج' : 'ورود'} · ${gl ? 'ناخالص' : 'خالص'}`) : tx(`Where your money is made and lost · by open time${gl ? ' · gross' : ''}`, `سود و زیانت از کجا می‌آید · بر اساس زمان ورود${gl ? ' · ناخالص' : ''}`);
+  let body;
+  if (per) body = periodBody(d.period);
+  else {
+    /* a position counts once in every group it has a tag from */
+    const src = insightTab !== 'taggroup' ? trades : trades.flatMap(t => { const have = tradeTags(t), ids = (window.tgList?.() || []).filter(g => g.tags.some(x => have.includes(x))).map(g => g.id); return (ids.length ? ids : ['']).map(id => ({ ...t, _g: id })); });
+    const rows = groupBy(src, d.f, d.o), mx = Math.max(1, ...rows.map(r => Math.abs(r.net)));
+    body = `<div class="ins-list">${rows.map(r => `<div class="ins-row"><span class="ins-k">${d.label ? d.label(r.k) : esc(r.k)}</span><span class="ins-bar"><i class="${r.net >= 0 ? 'p' : 'n'}" style="width:${Math.abs(r.net) / mx * 100}%"></i></span><span class="ins-n">${r.n} trade${r.n > 1 ? 's' : ''} · ${Math.round(r.w / r.n * 100)}% win</span><b class="${r.net >= 0 ? 'positive' : 'negative'}">${sgn(+r.net.toFixed(2))}</b></div>`).join('')}</div>`;
+  }
+  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('pie-chart', 15)}Performance breakdown</h3><div class="sub">${sub}</div></div><div class="seg-tabs" role="tablist">${Object.entries(defs).map(([k, x]) => `<button role="tab" class="${k === insightTab ? 'on' : ''}" data-tab="${k}" aria-selected="${k === insightTab}">${x.tab || x.l.split(' ')[0]}</button>`).join('')}</div></div>`
+    + (per ? `<div class="ins-opts"><span>${tx('Date used', 'تاریخ مبنا')}</span><div class="seg-tabs" id="insDb"><button type="button" data-db="open" class="${dateBasis === 'open' ? 'on' : ''}">${tx('Open time', 'زمان ورود')}</button><button type="button" data-db="close" class="${dateBasis === 'close' ? 'on' : ''}">${tx('Close time', 'زمان خروج')}</button></div></div>` : '')
+    + body;
   if (insightTab === 'session') {
     el.insertAdjacentHTML('beforeend', `<label class="dy-tz"><span>Broker server time (UTC offset)</span><select class="filter" id="tzSel">${[-5, -4, 0, 1, 2, 3, 4].map(v => `<option value="${v}"${v === serverUtc() ? ' selected' : ''}>UTC${v < 0 ? v : '+' + v}</option>`).join('')}</select></label>`);
     $('tzSel').onchange = e => { localStorage.setItem(KTZ, e.target.value); renderInsights(); };
   }
   el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { insightTab = b.dataset.tab; renderInsights(); });
+  $('insDb')?.addEventListener('click', e => { const b = e.target.closest('[data-db]'); if (!b) return; setDateBasis(b.dataset.db); renderInsights(); renderTable(); });
 }

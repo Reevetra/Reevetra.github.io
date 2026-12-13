@@ -10,7 +10,7 @@
   const add = (s, n) => { const d = at(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
   const fmt = (s, o) => at(s).toLocaleDateString(document.documentElement.lang === 'fa' ? 'fa-IR-u-ca-gregory' : 'en-US', { timeZone: 'UTC', ...o });
   const key = () => tab === 'book' ? 'playbook' : 'day:' + day;
-  const on = d => trades.filter(t => t.open.slice(0, 10).replace(/\./g, '-') === d);
+  const on = d => tradesAcct.filter(t => t.open.slice(0, 10).replace(/\./g, '-') === d);
   const sum = l => l.reduce((s, t) => s + t.net, 0);
   const mood = d => journals['day:' + d]?.day?.mood || '';
   function section(k) {
@@ -27,13 +27,14 @@
     const start = add(day, -((at(day).getUTCDay() + 6) % 7));
     return Array.from({ length: 7 }, (_, i) => {
       const d = add(start, i), l = on(d), n = sum(l);
-      return `<button type="button" class="dy-day ${l.length ? (n < 0 ? 'loss' : 'win') : ''} ${mood(d)}" data-day="${d}" aria-pressed="${d === day}"><small>${fmt(d, { weekday: 'short' })}</small><b>${fmt(d, { day: 'numeric' })}</b><span dir="ltr">${l.length ? money(n) : '·'}</span></button>`;
+      return `<button type="button" class="dy-day ${l.length ? (n < 0 ? 'loss' : 'win') : ''} ${mood(d)}${window.dayBreach?.(d) ? ' over' : ''}" data-day="${d}" aria-pressed="${d === day}"><small>${fmt(d, { weekday: 'short' })}</small><b>${fmt(d, { day: 'numeric' })}</b><span dir="ltr">${l.length ? money(n) : '·'}</span></button>`;
     }).join('');
   }
   window.renderDiary = function () {
+    window.renderGoals?.();
     if (el.contains(document.activeElement) && document.activeElement.isContentEditable) return;
-    if (!trades.length) { el.innerHTML = ''; return; }
-    day ||= trades.reduce((m, t) => t.open > m ? t.open : m, '').slice(0, 10).replace(/\./g, '-');
+    if (!tradesAcct.length) { el.innerHTML = ''; return; }
+    day ||= tradesAcct.reduce((m, t) => t.open > m ? t.open : m, '').slice(0, 10).replace(/\./g, '-');
     const l = on(day), n = sum(l), s = section(key()), d = s.dir || 'auto';
     const head = `<div class="dy-head"><span class="dy-ic">${icon('file-text', 20)}</span><div class="dy-ti"><h3>Daily diary</h3><small>${fmt(day, { weekday: 'long', month: 'long', day: 'numeric' })}<b class="${n < 0 ? 'negative' : 'positive'}" dir="ltr">${l.length ? money(n) : ''}</b></small></div><button type="button" class="btn dy-toggle" aria-expanded="${open}">${open ? 'Close' : 'Open diary'}</button></div>`;
     const moodBtn = (m, t) => `<button type="button" class="dy-mood ${m}" data-mood="${m}" aria-pressed="${mood(day) === m}"><i></i><span>${t}</span></button>`;

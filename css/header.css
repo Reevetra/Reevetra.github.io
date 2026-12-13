@@ -69,7 +69,7 @@
 html[lang=fa] *{letter-spacing:0!important;text-transform:none!important}
 html[dir=rtl] .dd-menu{right:auto;left:0}
 html[dir=rtl] .dd-menu button,html[dir=rtl] .main-menu>a.mn-item{text-align:right}
-html[dir=rtl] .table-wrap,html[dir=rtl] .trade-table,html[dir=rtl] .cal-grid,html[dir=rtl] svg,html[dir=rtl] .chart-wrap,html[dir=rtl] .res-row dd,html[dir=rtl] .money,html[dir=rtl] kbd{direction:ltr}
+html[dir=rtl] .cal-grid,html[dir=rtl] svg,html[dir=rtl] .chart-wrap,html[dir=rtl] .res-row dd,html[dir=rtl] .money,html[dir=rtl] kbd{direction:ltr}
 html[dir=rtl] .editor-body,html[dir=rtl] .field{text-align:start}
 html[dir=rtl] #jAcct{margin-left:0;margin-right:4px}
 html[dir=rtl] .i[data-icon^=arrow-],html[dir=rtl] .btn .i-chev{transform:scaleX(1)}

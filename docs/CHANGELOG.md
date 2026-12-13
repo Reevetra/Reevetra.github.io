@@ -3,10 +3,61 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.22
+- Filter bar: fixed the messy wrapping at medium widths. The filter icon no longer sits alone on a row, the search keeps a fixed size at the end of the first row, and the date range, quick ranges and *Clear filters* share the second row (one row from 1760px up). *Clear filters* now sits with the date group.
+
+## 1.21
+- Filter bar (desktop): more compact so it stays on one row on wide screens; on narrower ones the selects take the first row and the dates + search share the second, so the search no longer sits alone on a row of its own.
+
+## 1.20
+Bigger bump: the filter bar is redesigned.
+- Filter bar: one soft rounded bar in three groups (selects · date range with quick ranges · search and clear). A filter that is set lights up; *Clear filters* only appears when something is set; the quick ranges are a segmented control that lights the range matching the dates (*All time* when there are none); on phones the *Filters* button shows how many filters are set. Markup: `.fgroup`, `.frange`; logic at the end of `js/ui.js`.
+- Persian: the positions table now reads right to left (first column at the right edge, selected-row stripe on the right).
+
+## 1.17
+- View bar: with many strategies the chips wrap onto their own full row on wide screens instead of hiding behind a scroll (phones keep the swipe row).
+- Positions table: a fading edge on the side that still has hidden columns, like the Performance breakdown tabs (correct side in Persian too).
+
+## 1.16
+- Filter bar (desktop): the search box shrinks to the space left instead of overflowing to a second row; date fields are a little narrower; focus no longer changes its width.
+- Filter bar (phone): the quick ranges (Today / This week / This month / All time) sit in one even row.
+
+## 1.15
+- Filter bar: the search box is more compact (grows when focused) with a neutral focus look instead of a ringed box.
+- Persian: the fading edge on the Performance breakdown tabs showed on both sides; now only on the side with hidden tabs, like English.
+
+## 1.14
+- Fixed: tab rows (Performance breakdown) widened the page on phones; they now swipe sideways with a fading edge.
+- Tag groups: manage from the filter bar, filter by a whole group, and a *Tag group* tab in the breakdown.
+
+## 1.13
+- Positions: new *Tag* filter.
+- `features.html`: added Strategies, Views and grouping, Daily diary and Goals; table and dashboard text corrected.
+- `fa.html`: feature cards for everything added since 1.09.
+
+## 1.12
+- Fixed: 1.11 removed the diary, goals and panel-header styles (broke the Strategies, diary and goals sections) and the trade table's sideways scroll rule.
+- Strategies is closed by default.
+- Collapsed sidebar labels have a frosted-glass look.
+- Persian: translated the remaining English strings in Positions; fixed the order of the week date range.
+
+## 1.11
+- Scrollbars: thin, see-through, neutral per theme, no arrow buttons.
+- Collapsed sidebar: the hovered item now unfolds in place (icon + label) with softer colors.
+- The fold button says *Expand* while the sidebar is collapsed.
+
+## 1.10
+Bigger bump: three new features.
+- **Strategies** (new panel, sidebar item *Strategies*, `js/strategies.js`): create, edit, duplicate, archive and delete strategies (name, color, description, entry checklist, optional auto-assign rules by symbol / direction / session / journal tag). Give a position a strategy from a pill in the table, from the journal header, or in bulk for all shown positions (with Undo). *Auto-assign* sorts positions using the rules. Each strategy has a card (net/gross P/L, win rate, profit factor, expectancy, payoff, average win/loss, best/worst, max drawdown, costs, streaks, average hold, journaled %, sparkline, by-month and top symbols) and a *Compare* table. Stored in the journal entry `strategies`, so backup and GitHub sync carry it. Strategy column in the table and CSV export, *Strategy* tab in the performance breakdown.
+- **Net / Gross filter** (new view bar, `js/viewbar.js`): switch every number on the dashboard between net (after commission and swap) and gross (before). Also filter the whole dashboard by one strategy or by unassigned positions. The Result filter gained *Gross win · net loss* and *Break-even*. Goals, diary and exports always use real net.
+- **Weekly and monthly grouping** (`js/periods.js`): the positions table can be grouped by day, week (ISO, Mon-Sun) or month with collapsible headers (positions, win rate, gross, costs, net) and a summary strip; the performance breakdown has *Week* and *Month* tabs with a column chart and period summary. Group by open or close time.
+- Persian for everything above. Version bump to 1.10 on every file.
+
 ## 1.09
 - Collapsible sidebar (desktop), bottom tab bar and menu sheet (phone), light and dark themes, RTL.
 - Performance breakdown by session and holding time.
 - Daily diary (note + good/bad day) and a Playbook, saved and synced with the journal.
+- Goals and risk limits (daily loss, trades per day, monthly target) and a discipline report.
 
 ## 1.08
 - **`server-setup/` guides in English and Persian**: new `SETUP.md` (English), rewritten `SETUP-FA.md` (Persian) and an index `README.md`. They only use placeholders (`YOUR-USERNAME`, `YOUR-WORKER-NAME`, ...): no real site address, Client ID or worker name. `oauth-worker/wrangler.toml` and the comments in `worker.js` are generic too. The owner's own publishing notes (publish.bat, token login) moved to `publish/PUBLISH-GUIDE-FA.md`, which git ignores.

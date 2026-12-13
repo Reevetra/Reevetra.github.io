@@ -275,7 +275,7 @@ function trText(str) {
   return r == null ? str : lead + r + tail;
 }
 const ATTRS = ['title', 'placeholder', 'aria-label', 'data-placeholder'];
-const SKIP = 'script,style,textarea,[contenteditable],.editor-body,.chip:not([data-custom]),.title-input,code,pre';
+const SKIP = 'script,style,textarea,[contenteditable],.sg-user,.editor-body,.chip:not([data-custom]),.title-input,code,pre';
 const origT = new WeakMap(), origA = new WeakMap();
 let LANG = 'en', applying = false;
 function faNode(n) {

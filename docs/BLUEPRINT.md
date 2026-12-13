@@ -169,3 +169,10 @@ Repository `Reevetra/Reevetra.github.io` (root = this folder), Pages source = De
 - Screenshots: `IMG_FAIL` blocks re-fetching a missing picture for 10 s.
 - Ideas not done: monthly / per-account sharding of `data.json`, compact array form of `trades`, a GitHub App limited to the data repository instead of the OAuth `repo` scope (needs an App created in GitHub and a token-refresh path in the worker).
 
+
+## 20. Strategies, view bar, grouping (1.10)
+- **View state** (`store.js`): `plBasis` ('net'|'gross'), `stratView` ('all'|'none'|strategy id), keys `mt-journal-basis`, `mt-journal-strategy-view`. `applyScope()` builds `tradesAcct` (account scope, real values), `tradesNet` (+ strategy view, real values) and `trades` (= `asBasis(tradesNet)`: in gross mode `t.net` holds the gross P/L and `t._net` the real net; use `rn(t)` for real net). Start balance and drawdown % are hidden in gross mode or with a strategy selected.
+- **Real net on purpose**: goals, diary, exports, journal header and the table's net column use real values; everything else follows the basis.
+- **Strategies** (`strategies.js`): journal entry `journals.strategies = { sections: [], strat: { list: [{id,name,color,desc,checklist,status,rules:{symbols,side,session,tags}}], map: {positionId: strategyId} } }`; whole entry merges by newest `updated` like `goals`. API: `stratOf(t)`, `sgList()`, `sgById()`, `sgPill(t)`, `sgOpen()`, `sgNew()`. Names typed by the person are wrapped in `.sg-user` so the translator skips them.
+- **Periods** (`periods.js`): `periodOf(t, 'day'|'week'|'month')`, `groupPeriods()`, `sumsOf()`, `dateBasis` (open/close, key `mt-journal-date-basis`). Used by the table groups and the Week/Month tabs.
+- **Language in new code**: composed texts use `tx(en, fa)` (re-rendered on language change); static HTML texts are in the `FA` block of `viewbar.js`.

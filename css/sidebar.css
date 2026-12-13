@@ -43,19 +43,8 @@
 }
 @media(prefers-reduced-motion:reduce){.sb,.sb-pill,body{transition:none!important}}
 @media print{.sb,.sb-tabs,.sb-back{display:none!important}body{padding:0!important}}
-/* sidebar scrollbar: invisible until the pointer is over the sidebar, same in both themes.
-   html[data-theme] + .sb.sb outranks the global light/dark scrollbar rules. */
-@property --sb-thumb{syntax:'<color>';inherits:true;initial-value:transparent}
-html[data-theme] .sb.sb,html:not([data-theme]) .sb.sb{scrollbar-width:auto;scrollbar-color:auto;transition:width .25s ease,transform .28s ease,visibility .28s,--sb-thumb .3s ease}
-html .sb.sb:hover,html .sb.sb:focus-within{--sb-thumb:#7b6cf099}
-html .sb.sb::-webkit-scrollbar{width:4px}
-html .sb.sb::-webkit-scrollbar-track{background:transparent;border:0;margin-block:22px}
-html .sb.sb::-webkit-scrollbar-thumb{background:var(--sb-thumb);border:0;border-radius:4px}
-@supports not selector(::-webkit-scrollbar){
-  html[data-theme] .sb.sb,html:not([data-theme]) .sb.sb{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) transparent}
-}
 /* daily diary */
-.diary:empty,#dashboardView.hidden~#diaryPanel{display:none}
+.diary:empty,#dashboardView.hidden~#diaryPanel,#dashboardView.hidden~#goalsPanel{display:none}
 .diary{margin-top:12px;padding:0;overflow:hidden}
 .dy-head{display:flex;align-items:center;gap:13px;padding:14px 16px}
 .dy-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#8b7cff,#5846d8);color:#fff}
@@ -85,3 +74,26 @@ html .sb.sb::-webkit-scrollbar-thumb{background:var(--sb-thumb);border:0;border-
 .diary .editor:focus-within{border-color:#7b6cf0}
 .dy-tz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}
 @media(max-width:560px){.dy-head{padding:12px}.dy-ic{display:none}.dy-body{padding:12px 10px}.dy-arrow{padding:4px}.dy-days{gap:3px}.dy-day{border-radius:10px}.dy-day span{display:none}}
+/* goals + discipline */
+.gl-h{margin:4px 0 8px}
+.gl-month{display:flex;justify-content:center;align-items:center;gap:14px}
+.gl-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gl-ring{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;text-align:center;border:1px solid var(--border);border-radius:18px;background:var(--panel2)}
+.gl-ring i{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font-style:normal;background:radial-gradient(closest-side,var(--panel2) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--p)*1%),#8b93c033 0)}
+.gl-ring b{font-size:18px}
+.gl-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.gl-box{padding:14px;border:1px solid var(--border);border-radius:18px}
+.gl-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gl-inputs input{width:100%}
+.gl-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.gl-cal i{display:grid;place-items:center;aspect-ratio:1.25;border-radius:9px;background:var(--panel2);font-style:normal;font-size:11px}
+.gl-cal i:empty{background:none}
+.gl-cal .win{background:#2fb47e3d}.gl-cal .loss{background:#e9607c33}.gl-cal .over{background:#c43d5d;color:#fff}
+.gl-chips{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto}
+.gl-chip{display:flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid #e9607c80;border-radius:99px;background:#e9607c14}
+.gl-chip em{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:99px;background:#e9607c33}
+.gl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gl-card{padding:12px 14px;border:1px solid var(--border);border-top:3px solid var(--border);border-radius:14px;background:var(--panel2)}
+.gl-card.good{border-top-color:#2fb47e}.gl-card.bad{border-top-color:#e9607c}
+.gl-card h4{margin:0 0 8px}.gl-card>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.diary .dy-day.over{border:1px dashed #e9607c;border-bottom-width:3px}
+@media(max-width:760px){.gl-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-two,.gl-cards{grid-template-columns:minmax(0,1fr)}}

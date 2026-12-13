@@ -15,14 +15,14 @@ async function exportJournal() {
   $('backupBar')?.classList.add('hidden'); notify(`${n} journal entries + ${allTrades.length} positions exported` + (miss ? ` · ${miss} screenshot(s) were not available on this device` : ''));
 }
 function exportCsv() {
-  if (!trades.length) { notify('Upload a statement first'); return; }
+  if (!tradesNet.length) { notify('Upload a statement first'); return; }
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, plain = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-  const head = ['Account', 'Ticket', 'Open time', 'Symbol', 'Type', 'Volume', 'Open price', 'S/L', 'T/P', 'Close time', 'Close price', 'Commission', 'Swap', 'Gross P/L', 'Net P/L', 'Journaled', 'Tags', 'Rating', 'Analysis'];
-  const rows = trades.map(t => {
+  const head = ['Account', 'Ticket', 'Open time', 'Symbol', 'Type', 'Volume', 'Open price', 'S/L', 'T/P', 'Close time', 'Close price', 'Commission', 'Swap', 'Gross P/L', 'Net P/L', 'Journaled', 'Strategy', 'Tags', 'Rating', 'Analysis'];
+  const rows = tradesNet.map(t => {
     const j = jdone(t.id) ? journals[t.id] : null, secs = j ? j.sections : [], a = accOf(t);
     const tags = secs.filter(s => s.type === 'chips').flatMap(s => s.value || []).join('; '), rt = secs.find(s => s.type === 'rating')?.value || '', tx = plain(secs.find(s => s.type === 'text')?.value);
-    return [a ? accLabel(a) : '', t.position, t.open, t.symbol, t.side, t.volume, t.entry, t.sl, t.tp, t.close, t.exit, t.commission, t.swap, t.gross, t.net, j ? 'yes' : 'no', tags, rt, tx].map(q).join(',');
+    return [a ? accLabel(a) : '', t.position, t.open, t.symbol, t.side, t.volume, t.entry, t.sl, t.tp, t.close, t.exit, t.commission, t.swap, t.gross, t.net, j ? 'yes' : 'no', sgName(t), tags, rt, tx].map(q).join(',');
   });
   download(new Blob(['\ufeff' + [head.map(q).join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8' }), `${slug(meta.title)}-positions-${new Date().toISOString().slice(0, 10)}.csv`);
-  notify(`${trades.length} positions exported as CSV`);
+  notify(`${tradesNet.length} positions exported as CSV`);
 }

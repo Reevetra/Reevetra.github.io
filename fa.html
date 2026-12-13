@@ -20,9 +20,9 @@
 <meta property="og:image" content="https://reevetra.github.io/assets/img/social-preview.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Reevetra: هر معامله را مرور کن، داده‌هایت را نگه دار">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Reevetra: ژورنال ترید رایگان برای متاتریدر ۴ و ۵"><meta name="twitter:image" content="https://reevetra.github.io/assets/img/social-preview.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Reevetra","alternateName":["ریوِترا","ریوترا"],"applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"ابزار ژورنالینگ رایگان و متن‌باز برای استیتمنت‌های متاتریدر ۴ و ۵ با نوت، تگ، اسکرین‌شات، آمار و تقویم سود و زیان.","url":"https://reevetra.github.io/fa.html","inLanguage":"fa","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/Reevetra/Reevetra.github.io"}</script>
-<link rel="preload" href="assets/fonts/Arad-Regular.woff2?v=1.08" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Arad-Bold.woff2?v=1.08" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=1.08">
+<link rel="preload" href="assets/fonts/Arad-Regular.woff2?v=1.13" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Arad-Bold.woff2?v=1.13" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1.13">
 <style>
 :root{--bg:#060b26;--panel:#0d1433;--panel2:#131b42;--border:#1f2956;--text:#e9ecff;--muted:#a3abd0;--accent:#7b6cf0;--accent2:#5f4bdc;--teal:#1bc5b3;--pink:#e9607c}
 *{box-sizing:border-box}
@@ -59,6 +59,16 @@ code{direction:ltr;unicode-bidi:isolate;background:var(--panel2);border:1px soli
 footer{border-top:1px solid var(--border);margin-top:30px;padding:24px 0 34px;color:var(--muted);font-size:15px}
 footer a{margin-inline-end:16px}
 @media (max-width:560px){body{font-size:16px}nav.top{display:none}}
+/* scrollbars: one neutral, see-through style per theme, thin, no arrow buttons.
+   Chrome/Edge/Safari must NOT get scrollbar-width/color, or they ignore these rules and Windows draws arrows. */
+:root{--sbar:#aab2e62e;--sbar-hover:#aab2e65c}
+[data-theme=light]{--sbar:#3a427a26;--sbar-hover:#3a427a52}
+*::-webkit-scrollbar{width:5px;height:5px}
+*::-webkit-scrollbar-button{display:none;width:0;height:0}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--sbar);border-radius:9px}
+*::-webkit-scrollbar-thumb:hover{background:var(--sbar-hover)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}}
 </style>
 </head>
 <body>
@@ -101,6 +111,12 @@ footer a{margin-inline-end:16px}
     <div class="card"><h3>آمار و داشبورد</h3><p>سود خالص، پروفیت فکتور، وین‌ریت، بیشینه‌ی دراودان، امید ریاضی، نسبت شارپ و نمودار بالانس، همه هماهنگ با فیلترهای شما.</p></div>
     <div class="card"><h3>تقویم سود و زیان</h3><p>نقشه‌ی حرارتی ماهانه با جمع هفتگی. با کلیک روی هر روز، معاملات همان روز فیلتر می‌شوند.</p></div>
     <div class="card"><h3>خروجی و پشتیبان</h3><p>ژورنال را به‌صورت فایل JSON، نمای HTML فقط‌خواندنی یا CSV خروجی بگیرید و اگر خواستید با گیتهاب همگام کنید.</p></div>
+    <div class="card"><h3>استراتژی‌ها</h3><p>استراتژی بسازید، پوزیشن‌ها را دستی یا خودکار به آن‌ها نسبت دهید و نتیجه‌ی هرکدام را مقایسه کنید.</p></div>
+    <div class="card"><h3>فیلتر و گروه‌بندی</h3><p>فیلتر نماد، جهت، نتیجه، تگ، گروه تگ و تاریخ؛ گروه‌بندی روزانه، هفتگی و ماهانه؛ و نمایش خالص یا ناخالص.</p></div>
+    <div class="card"><h3>تحلیل عملکرد</h3><p>نتیجه‌ها بر اساس نماد، روز هفته، سشن، مدت نگهداری و استراتژی.</p></div>
+    <div class="card"><h3>دفتر روزانه و پلی‌بوک</h3><p>یادداشت هر روز، ثبت رعایت قوانین و یک پلی‌بوک که همراه ژورنال ذخیره می‌شود.</p></div>
+    <div class="card"><h3>اهداف و حد ریسک</h3><p>هدف ماهانه، حد ضرر روزانه، سقف معامله در روز و گزارش انضباط.</p></div>
+    <div class="card"><h3>رسم روی اسکرین‌شات</h3><p>با فلش، کادر، قلم و متن روی تصویر چارت علامت بزنید.</p></div>
   </div>
 </section>
 

@@ -60,16 +60,16 @@ async function fontCss() {
   } catch (e) { return ''; }
 }
 async function exportHtmlView() {
-  if (!trades.length) { notify('Upload a statement first'); return; }
-  await imgInlineRefs(trades.filter(t => jdone(t.id)).map(t => journals[t.id]));
-  const st = computeStats(trades), rows = [...trades].sort((a, b) => (a.open < b.open ? 1 : -1)), nj = trades.filter(t => jdone(t.id)).length;
+  if (!tradesNet.length) { notify('Upload a statement first'); return; }
+  await imgInlineRefs(tradesNet.filter(t => jdone(t.id)).map(t => journals[t.id]));
+  const st = computeStats(tradesNet), rows = [...tradesNet].sort((a, b) => (a.open < b.open ? 1 : -1)), nj = tradesNet.filter(t => jdone(t.id)).length;
   const k = (l, v, c = '') => `<div class="c"><small>${l}</small><b class="${c}">${v}</b></div>`;
   const body = rows.map(t => {
     const j = journals[t.id], has = jdone(t.id), secs = has ? j.sections.map(viewSection).join('') : '';
     return `<tr class="r" data-j="${secs ? 1 : 0}" data-s="${esc((t.position + ' ' + t.symbol + ' ' + t.side).toLowerCase())}"><td>${esc(t.open)}</td><td>${esc(t.position)}</td><td><b>${esc(t.symbol)}</b></td><td><span class="bd ${t.side.toLowerCase()}">${t.side}</span></td><td>${t.volume.toFixed(2)}</td><td>${t.entry.toFixed(t.dp || 5)}</td><td>${t.exit.toFixed(t.dp || 5)}</td><td class="${t.net >= 0 ? 'pos' : 'neg'}"><b>${money(t.net)}</b></td><td><span class="mark ${secs ? '' : 'e'}" title="${secs ? 'Has journal — click the row' : 'No journal'}"></span></td></tr>${secs ? `<tr class="jr h"><td colspan="9">${secs}</td></tr>` : ''}`;
   }).join('');
   const day = new Date().toISOString().slice(0, 10), col = st.net >= 0 ? '#5ed39a' : '#e9607c';
-  const html = `<!doctype html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(meta.title)} · ${esc(day)}</title><style>${await fontCss()}${VIEW_CSS}</style></head><body><div class="w"><header><div class="top"><div><h1>${esc(meta.title)}</h1><p>${esc(viewAcctLine())} · ${trades.length} positions · ${nj} journaled · generated ${esc(day)}</p><span class="tag">Read-only view</span></div><button class="th" id="th">Light / dark</button></div></header>
+  const html = `<!doctype html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(meta.title)} · ${esc(day)}</title><style>${await fontCss()}${VIEW_CSS}</style></head><body><div class="w"><header><div class="top"><div><h1>${esc(meta.title)}</h1><p>${esc(viewAcctLine())} · ${tradesNet.length} positions · ${nj} journaled · generated ${esc(day)}</p><span class="tag">Read-only view</span></div><button class="th" id="th">Light / dark</button></div></header>
 <div class="k">${k('Net profit', money(st.net), st.net >= 0 ? 'pos' : 'neg')}${k('Profit factor', st.pf.toFixed(2))}${k('Win rate', st.wr.toFixed(1) + '%')}${k('Max drawdown', initial ? st.ddp.toFixed(2) + '%' : money(-st.dd), 'neg')}${k('Positions', st.n)}</div>
 <div class="c"><small>Balance curve</small><svg class="cv" viewBox="0 0 300 100" preserveAspectRatio="none"><path d="${curvePath(st.cv, 300, 100, 6)}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
 <div class="bar"><input type="search" id="q" placeholder="Search position or symbol"><label><input type="checkbox" id="jo"> Journaled only</label><span style="color:var(--mu);font-size:12px">Click a row with a green dot to read its journal.</span></div>
@@ -82,11 +82,11 @@ async function exportHtmlView() {
 /* ---------- weekly report: last trading week, print-friendly ---------- */
 const dkey = d => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 async function exportWeekly() {
-  if (!trades.length) { notify('Upload a statement first'); return; }
-  const last = trades.reduce((m, t) => ((t.close || t.open) > m ? (t.close || t.open) : m), '').slice(0, 10).split('.').map(Number);
+  if (!tradesNet.length) { notify('Upload a statement first'); return; }
+  const last = tradesNet.reduce((m, t) => ((t.close || t.open) > m ? (t.close || t.open) : m), '').slice(0, 10).split('.').map(Number);
   const ref = new Date(last[0], last[1] - 1, last[2]), mon = new Date(ref); mon.setDate(ref.getDate() - ((ref.getDay() + 6) % 7));
   const dayKeys = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return dkey(d); });
-  const wk = trades.filter(t => dayKeys.includes((t.close || t.open).slice(0, 10)));
+  const wk = tradesNet.filter(t => dayKeys.includes((t.close || t.open).slice(0, 10)));
   const st = computeStats(wk, null), from = dayKeys[0].replace(/\./g, '-'), to = dayKeys[6].replace(/\./g, '-');
   const per = dayKeys.map(k => { const l = wk.filter(t => (t.close || t.open).slice(0, 10) === k); return { k, n: l.length, net: +l.reduce((a, t) => a + t.net, 0).toFixed(2) }; });
   const mx = Math.max(1, ...per.map(d => Math.abs(d.net))), names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

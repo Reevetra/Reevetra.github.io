@@ -59,18 +59,20 @@ html[dir=rtl] #boot .b-bar i{transform-origin:right}
 <link rel="canonical" href="https://reevetra.github.io/">
 <link rel="alternate" hreflang="en" href="https://reevetra.github.io/"><link rel="alternate" hreflang="fa" href="https://reevetra.github.io/fa.html"><link rel="alternate" hreflang="x-default" href="https://reevetra.github.io/">
 <meta name="google-site-verification" content="iEEEhCbfg3b8X5DiK46dYZQD8igjxDFsPmzQ0iVa7tQ" />
-<link rel="icon" href="assets/img/favicon.svg?v=1.09" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/Arad-Regular.woff2?v=1.09" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Arad-Bold.woff2?v=1.09" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=1.09">
-<link rel="stylesheet" href="css/base.css?v=1.09">
-<link rel="stylesheet" href="css/theme.css?v=1.09">
-<link rel="stylesheet" href="css/components.css?v=1.09">
-<link rel="stylesheet" href="css/responsive.css?v=1.09">
-<link rel="stylesheet" href="css/panels.css?v=1.09">
-<link rel="stylesheet" href="css/header.css?v=1.09">
-<link rel="stylesheet" href="css/cards.css?v=1.09">
-<link rel="stylesheet" href="css/sidebar.css?v=1.09">
+<link rel="icon" href="assets/img/favicon.svg?v=1.22" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Arad-Regular.woff2?v=1.22" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Arad-Bold.woff2?v=1.22" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1.22">
+<link rel="stylesheet" href="css/base.css?v=1.22">
+<link rel="stylesheet" href="css/theme.css?v=1.22">
+<link rel="stylesheet" href="css/components.css?v=1.22">
+<link rel="stylesheet" href="css/responsive.css?v=1.22">
+<link rel="stylesheet" href="css/panels.css?v=1.22">
+<link rel="stylesheet" href="css/header.css?v=1.22">
+<link rel="stylesheet" href="css/cards.css?v=1.22">
+<link rel="stylesheet" href="css/sidebar.css?v=1.22">
+<link rel="stylesheet" href="css/ui.css?v=1.22">
+<link rel="stylesheet" href="css/strategy.css?v=1.22">
 </head>
 <body><div id="boot" role="status" aria-live="polite" aria-busy="true"><i class="b-orb b-o1"></i><i class="b-orb b-o2"></i><div class="b-bx"><div class="b-mark"><span class="b-ring"></span><span class="b-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 10-9 10-9-10z"/><path d="M12 8l4 4-4 4-4-4z"/></svg></span></div><div class="b-l b-l-en"><div class="b-nm">REEVETRA</div><div class="b-st"><span class="b-n">Preparing your journal…</span><span class="b-s">Slow connection, still loading…</span></div><div class="b-er"><div>Some files could not be loaded. Check your connection and try again.</div><div class="b-bt"><button type="button" data-boot="reload">Reload</button><button type="button" class="b-g" data-boot="skip">Continue anyway</button></div></div></div><div class="b-l b-l-fa"><div class="b-nm">Reevetra</div><div class="b-st"><span class="b-n">در حال آماده‌سازی ژورنال…</span><span class="b-s">اتصال کند است؛ هنوز در حال بارگذاری…</span></div><div class="b-er"><div>بخشی از فایل‌ها بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.</div><div class="b-bt"><button type="button" data-boot="reload">تلاش دوباره</button><button type="button" class="b-g" data-boot="skip">ادامه با همین حالت</button></div></div></div><div class="b-bar"><i></i></div></div></div>
 <div class="app">
@@ -99,14 +101,20 @@ html[dir=rtl] #boot .b-bar i{transform-origin:right}
 <div class="mn-back hidden" id="menuBack"></div>
 <div class="backup-bar hidden" id="backupBar" role="status"><i data-icon="alert" data-size="18"></i><span id="backupText"></span><span class="bb-actions"><button class="btn" id="backupNow" type="button">Export now</button><button class="btn" id="backupLater" type="button">Remind me in 3 days</button></span></div>
 <section class="idsec hidden" id="idSection" aria-label="Journal and account"></section>
+<section class="viewbar hidden" id="viewBar" aria-label="View settings"></section>
 <nav class="filters" id="filtersNav">
  <button class="btn filter-toggle" id="filterToggle" type="button"><span><i data-icon="filter"></i> Filters</span><i data-icon="chevron-down" data-size="14"></i></button>
+ <div class="fgroup fg-sel">
+ <i class="fl-ico" data-icon="filter" data-size="15" aria-hidden="true"></i>
  <select class="filter" id="symbolFilter"><option value="">Symbol · All</option><option>EURUSD</option></select>
  <select class="filter" id="sideFilter"><option value="">Side · All</option><option>BUY</option><option>SELL</option></select>
- <select class="filter" id="resultFilter"><option value="">Result · All</option><option value="win">Profitable</option><option value="loss">Losing</option></select>
+ <select class="filter" id="resultFilter"><option value="">Result · All</option><option value="win">Profitable</option><option value="loss">Losing</option><option value="costly">Gross win · net loss</option><option value="be">Break-even</option></select>
  <select class="filter" id="journalFilter"><option value="">Journal · All</option><option value="yes">Journaled</option><option value="no">Not journaled</option></select>
- <input class="filter" type="date" id="fromDate" title="From date"><input class="filter" type="date" id="toDate" title="To date">
- <label class="filter search search-box"><i data-icon="search" data-size="14"></i><input id="search" placeholder="Search position / symbol"></label><button class="btn" id="clearFilters">Clear filters</button>
+ <select class="filter" id="tagFilter" aria-label="Tag"><option value="">Tag · All</option></select>
+ <button type="button" class="btn" id="tagGroupsBtn">Tag groups</button>
+ </div>
+ <div class="fgroup fg-date"><div class="frange"><input class="filter" type="date" id="fromDate" title="From date"><span class="fdash" aria-hidden="true">→</span><input class="filter" type="date" id="toDate" title="To date"></div><button class="btn" id="clearFilters">Clear filters</button></div>
+ <div class="fgroup fg-find"><label class="filter search search-box"><i data-icon="search" data-size="14"></i><input id="search" placeholder="Search position / symbol"></label></div>
 </nav>
 <section class="kpis" id="kpis"></section>
 <div class="summary-strip" id="strip"></div>
@@ -126,14 +134,23 @@ html[dir=rtl] #boot .b-bar i{transform-origin:right}
 <main class="main">
 <section class="panel" id="tradeHistoryPanel">
  <div class="panel-head"><div><div class="panel-title">Positions · Trade History</div><div class="sub" id="tableCount">32 positions from MetaTrader statement · Nov 04 – Dec 07, 2026</div></div><div class="actions"><button class="btn" id="prevTrade"><i data-icon="arrow-left"></i>Previous</button><button class="btn" id="nextTrade">Next<i data-icon="arrow-right"></i></button></div></div>
+ <div class="tbl-tools" id="tblTools">
+  <div class="tt-g"><span class="tt-l">Group by</span><div class="seg-tabs" id="grpSeg"><button type="button" data-grp="none" class="on">None</button><button type="button" data-grp="day">Day</button><button type="button" data-grp="week">Week</button><button type="button" data-grp="month">Month</button></div></div>
+  <div class="tt-g grp-only hidden"><span class="tt-l">Date</span><div class="seg-tabs" id="dbSeg"><button type="button" data-db="open" class="on">Open time</button><button type="button" data-db="close">Close time</button></div></div>
+  <div class="tt-g grp-only hidden"><button type="button" class="btn" id="grpOpenAll">Expand all</button><button type="button" class="btn" id="grpCloseAll">Collapse all</button></div>
+  <span class="tt-sp"></span>
+  <button type="button" class="btn" id="bulkAssign" aria-haspopup="menu"><i data-icon="layers" data-size="14"></i><span>Assign strategy</span></button>
+ </div>
+ <div class="tbl-sum" id="tblSum"></div>
  <div class="table-wrap"><table class="trade-table"><thead><tr>
- <th id="thAcct" class="hidden">ACCOUNT</th><th data-sort="open">OPEN TIME<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="position">POSITION<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="symbol">SYMBOL</th><th data-sort="side">TYPE</th><th data-sort="volume">VOLUME<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="entry">OPEN PRICE<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th>S / L</th><th>T / P</th><th>CLOSE TIME</th><th>CLOSE PRICE</th><th>COMMISSION</th><th>SWAP</th><th>GROSS P/L</th><th>NET P/L</th><th>JOURNAL</th>
+ <th id="thAcct" class="hidden">ACCOUNT</th><th data-sort="open">OPEN TIME<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="position">POSITION<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="symbol">SYMBOL</th><th data-sort="side">TYPE</th><th data-sort="volume">VOLUME<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="entry">OPEN PRICE<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th>S / L</th><th>T / P</th><th>CLOSE TIME</th><th>CLOSE PRICE</th><th>COMMISSION</th><th>SWAP</th><th>GROSS P/L</th><th data-sort="net">NET P/L<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th data-sort="strategy">STRATEGY<i class="sort-i" data-icon="chevrons-up-down" data-size="12"></i></th><th>JOURNAL</th>
  </tr></thead><tbody id="tradeRows"></tbody></table></div>
  <div id="emptyState" class="empty hidden"><b>No matching positions</b><p class="sub">Try clearing one or more filters.</p><button class="btn" id="emptyClear">Clear filters</button></div>
  <div class="table-foot"><span class="sub" id="pageInfo">1–10 of 32 positions</span><div class="actions"><label class="sub" for="pageSizeSelect">Show</label><select class="filter" id="pageSizeSelect" style="min-width:76px;max-width:100px"><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="all">All</option></select><button class="btn" id="prevPage" aria-label="Previous page"><i data-icon="chevron-left" data-size="15"></i></button><span class="sub" id="pageNo">1 / 4</span><button class="btn" id="nextPage" aria-label="Next page"><i data-icon="chevron-right" data-size="15"></i></button></div></div>
 </section>
 <aside class="sidecol" id="sidecol"></aside>
 </main>
+<section class="panel sg" id="strategyPanel"></section>
 <section class="panel results" id="resultsPanel"></section>
 <section class="panel insights" id="insightsPanel"></section>
 <section class="panel calendar" id="calendarPanel"></section>
@@ -157,7 +174,7 @@ html[dir=rtl] #boot .b-bar i{transform-origin:right}
   <section class="panel journal" id="journalPanel">
   <div id="journalEmpty" class="placeholder"><div><i data-icon="file-text" data-size="34"></i></div><b>Select a position</b><p class="sub">Click a row to open its journal. Add screenshots, notes, tags, a rating and your own custom fields.</p></div>
   <div id="journalContent" class="hidden journal-scroll">
-   <div class="journal-head"><div><div class="metric-label">TRADE JOURNAL / POSITION</div><div class="symbol" id="jSymbol">EURUSD</div><div class="row"><span class="badge long" id="jSide">BUY</span><span class="sub" id="jPosition">#19002249</span><span id="jAcct"></span></div></div><button class="mini" id="closeJournal" aria-label="Close journal"><i data-icon="x" data-size="15"></i></button></div>
+   <div class="journal-head"><div><div class="metric-label">TRADE JOURNAL / POSITION</div><div class="symbol" id="jSymbol">EURUSD</div><div class="row"><span class="badge long" id="jSide">BUY</span><span class="sub" id="jPosition">#19002249</span><span id="jStrat" class="j-strat"></span><span id="jAcct"></span></div></div><button class="mini" id="closeJournal" aria-label="Close journal"><i data-icon="x" data-size="15"></i></button></div>
    <div class="row" style="justify-content:space-between"><div><div class="metric-label">NET RESULT · AFTER COSTS</div><div class="profit negative" id="jProfit">-$6.70</div></div><span class="badge loss" id="jResult">LOSS</span></div>
    <div class="facts" id="facts"></div>
    <div class="row" style="justify-content:space-between"><b>Trade review</b><span class="sub">Autosaved locally</span></div>
@@ -170,34 +187,42 @@ html[dir=rtl] #boot .b-bar i{transform-origin:right}
 </section>
 
 <section class="panel diary" id="diaryPanel"></section>
+<section class="panel diary" id="goalsPanel"></section>
 </div>
 <footer class="site-foot"><div class="foot-in"><div class="foot-brand"><i class="logo-sm" data-icon="diamond" data-size="18"></i><div><b>Reevetra <small id="appVer" style="font-weight:400;opacity:.6"></small></b><div>Statement workspace for MetaTrader 4 &amp; 5</div><div><a href="fa.html" hreflang="fa" lang="fa" style="color:inherit">ژورنال ترید فارسی</a></div></div></div><div class="foot-tips"><span><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> switch trade</span><span><kbd>Ctrl</kbd> + <kbd>S</kbd> save</span><span><kbd>Ctrl</kbd> + <kbd>V</kbd> paste a screenshot</span><span>Notes follow the position ticket</span></div><div class="foot-priv"><i data-icon="lock" data-size="14"></i><span>Everything stays in this browser unless you connect GitHub. Export your journal now and then to keep a copy.</span></div></div></footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <div id="dlg" class="dlg hidden" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="dlg-card"><h3 id="dlgTitle"></h3><p id="dlgText" class="muted"></p><div class="dlg-actions" id="dlgActions"></div></div></div>
 <div id="lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><div class="lb-bar"><span id="lbCount" class="lb-count"></span><div class="lb-actions"><button class="btn" id="lbDownload"><i data-icon="download"></i>Download</button><button class="btn danger" id="lbDelete"><i data-icon="trash"></i>Delete</button><button class="btn" id="lightClose"><i data-icon="x"></i>Close</button></div></div><button class="lb-nav prev" id="lbPrev" aria-label="Previous"><i data-icon="chevron-left" data-size="24"></i></button><img id="lightImage" alt="Trade screenshot"><button class="lb-nav next" id="lbNext" aria-label="Next"><i data-icon="chevron-right" data-size="24"></i></button><div class="lb-strip" id="lbStrip"></div></div>
-<script src="js/version.js?v=1.09"></script>
-<script src="js/icons.js?v=1.09"></script>
-<script src="js/utils.js?v=1.09"></script>
-<script src="js/store.js?v=1.09"></script>
-<script src="js/imgstore.js?v=1.09"></script>
-<script src="js/parser.js?v=1.09"></script>
-<script src="js/stats.js?v=1.09"></script>
-<script src="js/table.js?v=1.09"></script>
-<script src="js/journal.js?v=1.09"></script>
-<script src="js/editor.js?v=1.09"></script>
-<script src="js/fields.js?v=1.09"></script>
-<script src="js/lightbox.js?v=1.09"></script>
-<script src="js/export.js?v=1.09"></script>
-<script src="js/share.js?v=1.09"></script>
-<script src="js/calendar.js?v=1.09"></script>
-<script src="js/results.js?v=1.09"></script>
-<script src="js/accounts.js?v=1.09"></script>
-<script src="assets/vendor/purify.min.js?v=1.09"></script>
-<script src="js/safe.js?v=1.09"></script>
-<script src="js/github.js?v=1.09"></script>
-<script src="js/i18n.js?v=1.09"></script>
-<script src="js/diary.js?v=1.09"></script>
-<script src="js/app.js?v=1.09"></script>
-<script src="js/sidebar.js?v=1.09"></script>
+<script src="js/version.js?v=1.22"></script>
+<script src="js/icons.js?v=1.22"></script>
+<script src="js/utils.js?v=1.22"></script>
+<script src="js/periods.js?v=1.22"></script>
+<script src="js/store.js?v=1.22"></script>
+<script src="js/imgstore.js?v=1.22"></script>
+<script src="js/parser.js?v=1.22"></script>
+<script src="js/stats.js?v=1.22"></script>
+<script src="js/table.js?v=1.22"></script>
+<script src="js/journal.js?v=1.22"></script>
+<script src="js/editor.js?v=1.22"></script>
+<script src="js/fields.js?v=1.22"></script>
+<script src="js/lightbox.js?v=1.22"></script>
+<script src="js/export.js?v=1.22"></script>
+<script src="js/share.js?v=1.22"></script>
+<script src="js/calendar.js?v=1.22"></script>
+<script src="js/results.js?v=1.22"></script>
+<script src="js/accounts.js?v=1.22"></script>
+<script src="assets/vendor/purify.min.js?v=1.22"></script>
+<script src="js/safe.js?v=1.22"></script>
+<script src="js/github.js?v=1.22"></script>
+<script src="js/i18n.js?v=1.22"></script>
+<script src="js/diary.js?v=1.22"></script>
+<script src="js/goals.js?v=1.22"></script>
+<script src="js/viewbar.js?v=1.22"></script>
+<script src="js/strategies.js?v=1.22"></script>
+<script src="js/taggroups.js?v=1.22"></script>
+<script src="js/app.js?v=1.22"></script>
+<script src="js/sidebar.js?v=1.22"></script>
+<script src="js/ui.js?v=1.22"></script>
+<script src="js/extras.js?v=1.22"></script>
 </body>
 </html>

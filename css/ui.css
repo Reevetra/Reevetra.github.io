@@ -1,0 +1,75 @@
+/* shared polish: fields, dropdowns, tooltips. Theme tokens keep light and dark in step. */
+:root{--ui-accent:#7b6cf0}
+html body :is(input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]),select,textarea){border-radius:12px;transition:border-color .18s,box-shadow .18s}
+html body :is(input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]),select,textarea):hover{border-color:#7b6cf0aa}
+html body :is(input:not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]),select,textarea):focus-visible{outline:0;border-color:var(--ui-accent);box-shadow:0 0 0 3px #7b6cf033}
+input,select{accent-color:var(--ui-accent)}
+@supports (appearance:base-select){
+  html body select,html body select::picker(select){appearance:base-select}
+  html body select{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;cursor:pointer}
+  select::picker-icon{font-size:.7em;color:var(--ui-accent);transition:rotate .2s}
+  select:open::picker-icon{rotate:180deg}
+  select::picker(select){margin-block:6px;padding:6px;max-height:300px;border:1px solid var(--border);border-radius:16px;background:var(--panel2);color:var(--text);box-shadow:0 18px 40px #05081f55}
+  select option{gap:8px;padding:8px 12px;border-radius:10px;cursor:pointer}
+  select option:hover,select option:focus-visible{background:#7b6cf026;outline:0}
+  select option:checked{background:linear-gradient(135deg,#7b6cf0,#5240c4);color:#fff}
+}
+#tip{position:fixed;z-index:9999;pointer-events:none;max-width:260px;padding:6px 11px;border-radius:10px;background:#262d66;color:#fff;font-size:11.5px;line-height:1.6;box-shadow:0 10px 26px #05081f55;animation:tip-in .16s ease}
+#tip.side{display:flex;align-items:center;gap:13px;max-width:none;padding:0 18px 0 13px;padding-inline:13px 18px;border-radius:14px;white-space:nowrap;font-size:13px;font-weight:600;background:#222a57;color:#e4e7ff;box-shadow:0 6px 18px #05081f33;animation:tip-r .22s ease}
+/* frosted glass */
+#tip.side{background:linear-gradient(135deg,#3b468a99,#1a204a8c);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #05081f4d}
+#tip.side.on-page{background:linear-gradient(135deg,#7b6cf0a6,#4636ad8c);color:#fff}
+[data-theme=light] #tip.side{background:linear-gradient(135deg,#ffffffb3,#e4e1ff99);color:#353b6b;border-color:#ffffffcc;box-shadow:inset 0 1px 0 #fff,0 8px 24px #2a2f6b26}
+[data-theme=light] #tip.side.on-page{background:linear-gradient(135deg,#ddd6ffcc,#c9bfffa6);color:#3f2bb8}
+/* the glass covers the item, so its own icon and label must not show through */
+.sb .sb-it.tipped>*{visibility:hidden}
+#tip.side svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] #tip.side{animation-name:tip-l}
+.sb .sb-it svg{transition:transform .2s}
+.sb .sb-it:hover svg{transform:scale(1.18)}
+.sb .sb-it span{transition:translate .2s}
+.sb:not(.sb-x) .sb-it:hover span{translate:4px 0}
+[dir=rtl] .sb .sb-it:hover span{translate:-4px 0}
+@keyframes tip-in{from{opacity:0;translate:0 4px}}
+@keyframes tip-r{from{clip-path:inset(0 calc(100% - var(--w0,46px)) 0 0 round 14px)}to{clip-path:inset(0 round 14px)}}
+@keyframes tip-l{from{clip-path:inset(0 0 0 calc(100% - var(--w0,46px)) round 14px)}to{clip-path:inset(0 round 14px)}}
+@media(prefers-reduced-motion:reduce){#tip,#tip.side{animation:none}.sb .sb-it *{transition:none}}
+.qr{display:flex;flex-wrap:wrap;gap:6px}
+.an{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;background:#050818f2}
+.an-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.an .btn.on{background:var(--ui-accent);color:#fff;border-color:var(--ui-accent)}
+.an canvas{max-width:100%;max-height:calc(100% - 70px);touch-action:none;cursor:crosshair;border-radius:10px}
+/* filter bar search: no ring around the inner input, the whole pill shifts neutrally on focus instead (see components.css) */
+html body .filters .search-box input,html body .filters .search-box input:hover,html body .filters .search-box input:focus-visible{border-color:transparent;box-shadow:none;border-radius:0}
+/* ---- filter bar: one soft rounded bar, three groups (selects · date range + quick ranges · search + clear); set filters light up ---- */
+.fl-ico{color:var(--muted);flex:none}
+.filters .filter.is-set,.filters .search-box.is-set,.filters .frange.is-set{border-color:color-mix(in srgb,var(--teal) 75%,var(--border));background:color-mix(in srgb,var(--teal) 13%,var(--panel));color:var(--text)}
+.filters .search-box.is-set .i{color:var(--text)}
+.filters .qr button{white-space:nowrap}
+.filter-toggle{position:relative}
+.fcount{position:absolute;inset-inline-end:40px;top:50%;translate:0 -50%;display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--teal);color:#fff;font-size:10px;font-weight:700}
+#clearFilters::before{content:"\2715";font-size:9px;margin-inline-end:6px;opacity:.7}
+@keyframes fl-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#clearFilters{animation:fl-pop .18s ease}}
+@media(min-width:651px){
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--panel) 45%,transparent)}
+  .fgroup{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+  .fg-find{flex:0 1 230px}.filters .fg-find .search-box{flex:1 1 auto;width:100%;min-width:0;max-width:none}
+  .filters .filter,.filters .btn{border-radius:10px}
+  .frange{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:0 4px;transition:border-color .18s,background .18s}
+  .frange:focus-within{border-color:color-mix(in srgb,var(--muted) 65%,var(--border))}
+  .filters .frange input.filter{width:118px;min-width:0;border:0;background:transparent;box-shadow:none;padding-inline:6px}
+  html body .filters .frange input.filter:hover,html body .filters .frange input.filter:focus-visible{border-color:transparent;box-shadow:none}
+  .fdash{color:var(--muted);font-size:11px;flex:none}
+  html[dir=rtl] .fdash{transform:scaleX(-1)}
+  .filters .frange.is-set .fdash{color:var(--text)}
+}
+@media(max-width:650px){.filters .fl-ico,.filters.open>.fl-ico{display:none}}
+/* filter bar on wide screens: one row from 1760px up (search pushed to the end); narrower: row 1 = selects + search at the end, row 2 = date range, quick ranges, clear */
+@media(min-width:651px){
+  .filters .fg-sel select.filter{min-width:96px;max-width:128px}
+  .filters .qr button{padding:6px 9px}
+  .fg-find{margin-inline-start:auto}
+}
+@media(min-width:651px) and (max-width:1759px){.fg-find{order:2}.fg-date{order:3;flex:1 1 100%}}
+@media(max-width:650px){.filters #clearFilters{order:2}}

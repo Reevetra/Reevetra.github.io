@@ -11,6 +11,8 @@
   .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters>*:not(.filter-toggle){display:none}.filters.open>*:not(.filter-toggle){display:flex}
   .filters .filter-toggle,.filters .search-box,.filters #clearFilters{grid-column:1/-1}
   .filters.open select.filter,.filters.open input.filter{display:block}
+  .filters.open>.fgroup,.filters .frange{display:contents}.filters .fdash,.filters .fl-ico{display:none}
+  .filters.open .qr{grid-column:1/-1;display:flex}.filters .qr button{flex:1;min-width:0;padding:8px 4px;white-space:nowrap}
   .up-actions{flex-direction:column;align-items:stretch}.up-actions .btn.lg{width:100%}
   .chart-wrap{height:130px}.panel-head{flex-wrap:wrap}.panel-head .actions{width:100%}
   .journal-wide .section-head{gap:8px}

@@ -69,15 +69,6 @@ html[dir=rtl] :is(i[data-icon=arrow-left],i[data-icon=arrow-right],i[data-icon=c
 html[dir=rtl] .lb-nav i[data-icon]>svg{transform:none}
 html[dir=rtl] .legend span{unicode-bidi:plaintext}
 
-/* light theme scrollbars: the page scrollbar belongs to <html>, which the old "[data-theme=light] *" rules never matched */
-html[data-theme=light],html[data-theme=light] *:not(.table-wrap){scrollbar-color:#bcc3ea #eef1fc}
-html[data-theme=light]::-webkit-scrollbar-track,html[data-theme=light]::-webkit-scrollbar-corner,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-track,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-corner{background:#eef1fc}
-html[data-theme=light]::-webkit-scrollbar-thumb,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}
-html[data-theme=light]::-webkit-scrollbar-thumb:hover,html[data-theme=light] *:not(.table-wrap)::-webkit-scrollbar-thumb:hover{background:#7b6cf0}
-html[data-theme=light] .table-wrap:hover{scrollbar-color:#bcc3ea #eef1fc}
-html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}
-html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-track,html[data-theme=light] .table-wrap:hover::-webkit-scrollbar-corner{background:#eef1fc}
-@media(hover:none){html[data-theme=light] .table-wrap{scrollbar-color:#bcc3ea #eef1fc}html[data-theme=light] .table-wrap::-webkit-scrollbar-thumb{background:#bcc3ea;border-color:#eef1fc}}
 
 /* header sync button icons follow the theme (cloud + chevron); amber / rose still mean "unsaved" / "failed" */
 html[data-theme=dark] .top .btn.sync .i{color:#cfc8ff}

@@ -100,17 +100,7 @@
 }
 
 /* ===== trade table scrolls inside its box; scrollbar appears on hover only, space is always reserved so nothing shifts ===== */
-.table-wrap{overflow-x:auto;overflow-y:hidden;scrollbar-color:transparent transparent;transition:scrollbar-color .28s ease}
-.table-wrap::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-track{transition:background .28s ease,border-color .28s ease}
-.table-wrap::-webkit-scrollbar-thumb,.table-wrap::-webkit-scrollbar-track,.table-wrap::-webkit-scrollbar-corner{background:transparent;border-color:transparent}
-.table-wrap:hover{scrollbar-color:#2a3366 #070c26}
-.table-wrap:hover::-webkit-scrollbar-thumb{background:#2a3366;border-color:#070c26}
-.table-wrap:hover::-webkit-scrollbar-thumb:hover{background:#7b6cf0}
-.table-wrap:hover::-webkit-scrollbar-track,.table-wrap:hover::-webkit-scrollbar-corner{background:#070c26}
-[data-theme=light] .table-wrap:hover{scrollbar-color:#9bb8c5 #e8f0f4}
-[data-theme=light] .table-wrap:hover::-webkit-scrollbar-thumb{background:#9bb8c5;border-color:#e8f0f4}
-[data-theme=light] .table-wrap:hover::-webkit-scrollbar-track,[data-theme=light] .table-wrap:hover::-webkit-scrollbar-corner{background:#e8f0f4}
-@media(hover:none){.table-wrap{scrollbar-color:#2a3366 #070c26}.table-wrap::-webkit-scrollbar-thumb{background:#2a3366;border-color:#070c26}}
+.table-wrap{overflow-x:auto;overflow-y:hidden}
 
 /* ===== sticky sidebar (top offset is set from JS so a tall sidebar sticks at its bottom edge) ===== */
 @media(min-width:1101px){.sidecol{position:sticky;top:var(--stick-top,12px);align-self:start}}

@@ -27,7 +27,7 @@ function renderCalendar() {
     if (col === 6 || d === days) { if (d === days) for (let c = col + 1; c < 7; c++) cells += '<div class="cal-d empty"></div>'; flush(); }
   }
   const name = new Date(y, mo - 1, 1).toLocaleString('en', { month: 'long', year: 'numeric' });
-  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('layers', 15)}Monthly calendar</h3><div class="sub">Daily net P/L by close date · click a day to filter the table</div></div>
+  el.innerHTML = `<div class="panel-head"><div><h3 class="ph">${icon('layers', 15)}Monthly calendar</h3><div class="sub">Daily ${plBasis === 'gross' ? 'gross' : 'net'} P/L by close date · click a day to filter the table</div></div>
 <div class="cal-nav"><button class="btn" id="calPrev" aria-label="Previous month" ${calMonth <= months[0] ? 'disabled' : ''}>${icon('chevron-left', 15)}</button><b class="cal-title">${name}</b><button class="btn" id="calNext" aria-label="Next month" ${calMonth >= months[months.length - 1] ? 'disabled' : ''}>${icon('chevron-right', 15)}</button></div></div>
 <div class="cal-sum"><span>Month <b class="${total >= 0 ? 'positive' : 'negative'}">${fmt(total)}</b></span><span>Green days <b class="positive">${gd}</b></span><span>Red days <b class="negative">${rd}</b></span><span>Trading days <b>${keys.length}</b></span></div>
 <div class="cal-grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Week'].map(x => `<div class="cal-h${x === 'Week' ? ' cal-hwk' : ''}">${x}</div>`).join('')}${cells}</div>`;

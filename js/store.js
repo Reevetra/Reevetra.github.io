@@ -26,11 +26,23 @@ const accNumber=a=>srcNums(a).join(' + ');
 const accLabel=a=>a.label||[accBroker(a),accNumber(a)].filter(Boolean).join(' · ')||'Statement';
 function accOf(t){return accounts.find(a=>a.key===t.acc)}
 function activeAccount(){return scope==='all'?null:accounts.find(a=>a.key===scope)||null}
+/* View state: account scope (scope) > strategy view (stratView) > P/L basis (plBasis).
+   tradesAcct = account scope only, real values (goals, diary, strategy panel)
+   tradesNet  = account scope + strategy view, real values (exports, journal)
+   trades     = tradesNet shown in the chosen basis: with 'gross' every t.net holds the gross P/L and t._net keeps the real net. */
+let tradesNet=[],tradesAcct=[],plBasis='net',stratView='all';
+const KBASIS='mt-journal-basis',KSV='mt-journal-strategy-view';
+try{plBasis=localStorage.getItem(KBASIS)==='gross'?'gross':'net';stratView=localStorage.getItem(KSV)||'all'}catch(e){}
+const rn=t=>t._net!==undefined?t._net:t.net;
+const asBasis=list=>plBasis==='gross'?list.map(t=>({...t,net:t.gross,_net:t.net})):list;
 function applyScope(){
   if(scope!=='all'&&!accounts.some(a=>a.key===scope))scope='all';
   const list=scope==='all'?accounts:accounts.filter(a=>a.key===scope);
-  trades=scope==='all'?allTrades:allTrades.filter(t=>t.acc===scope);
-  const src=list.flatMap(a=>a.sources),ok=src.length&&src.every(s=>s.initial>0);
+  tradesAcct=scope==='all'?allTrades:allTrades.filter(t=>t.acc===scope);
+  if(stratView!=='all'&&typeof sgOk==='function'&&!sgOk(stratView))stratView='all';
+  tradesNet=stratView==='all'||typeof stratOf!=='function'?tradesAcct:tradesAcct.filter(t=>{const s=stratOf(t);return stratView==='none'?!s:!!s&&s.id===stratView});
+  trades=asBasis(tradesNet);
+  const src=list.flatMap(a=>a.sources),ok=src.length&&src.every(s=>s.initial>0)&&stratView==='all'&&plBasis==='net';
   initial=ok?+src.reduce((x,s)=>x+s.initial,0).toFixed(2):null;
   fileName=list.length===1?(list[0].sources.map(s=>s.fileName).filter(Boolean).slice(-1)[0]||''):`${list.length} statements`;
 }

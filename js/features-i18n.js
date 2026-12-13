@@ -6,6 +6,7 @@
 (function () {
   const KEY = 'mt-journal-lang';
   const FA = {
+    'Strategies': 'استراتژی‌ها', 'Views and grouping': 'نما و گروه‌بندی', 'Daily diary': 'دفتر روزانه', 'Goals': 'اهداف',
     /* header + hero */
     'Open the app →': 'باز کردن برنامه ←', 'Switch theme': 'تغییر تم', 'Language': 'زبان',
     'Private · Free · Runs in your browser': 'خصوصی · رایگان · داخل مرورگر شما اجرا می‌شود',
