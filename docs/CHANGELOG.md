@@ -3,6 +3,9 @@
 Rule: every change adds 0.01 to the version (a big change gets a bigger bump).
 Where to change it: `js/version.js` (APP_VERSION) and the `?v=` number on the script/css tags in `index.html` and `features.html`.
 
+## 1.24
+- Positions table: day / week / month groups now start closed (the header already shows positions, win rate, gross, costs and net). Open one by clicking it, or use *Expand all*. A position selected with Next / Previous or from the calendar opens its own group.
+
 ## 1.23
 - Filter bar: search is now an icon button; hover or focus slides the field open beside it (it stays highlighted while it holds a query; on phones it is still the full-width field).
 - Filter bar: from 1280px up everything sits on one row (the selects shrink a little when the search opens); the lead icon is hidden under 1500px; filter controls share a 34px height.

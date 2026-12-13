@@ -1,7 +1,7 @@
 'use strict';
 /* Positions table: filters, sorting, paging, strategy column and day / week / month groups. */
 const KGRP = 'mt-journal-table-group', NUMK = ['volume', 'entry', 'gross', 'commission', 'swap', 'id'];
-let tblGroup = 'none'; const tblClosed = new Set();
+let tblGroup = 'none'; const tblOpen = new Set(); let lastSel = null;   // groups start closed; tblOpen holds the ones opened by hand
 try { const g = localStorage.getItem(KGRP); if (['none', 'day', 'week', 'month'].includes(g)) tblGroup = g; } catch (e) { }
 
 /* tags the person put on positions in their journals */
@@ -54,7 +54,7 @@ function tradeRow(t, multi) {
   return `<tr data-id="${esc(t.id)}" class="${selected === t.id ? 'selected' : ''}">${multi ? `<td>${acctChip(t)}</td>` : ''}<td>${esc(t.open)}</td><td class="muted">${t.position}</td><td style="color:#a89bff;font-weight:700">${t.symbol}</td><td><span class="badge ${t.side.toLowerCase()}">${t.side}</span></td><td>${t.volume.toFixed(2)}</td><td>${t.entry.toFixed(t.dp || 5)}</td><td>${t.sl || '—'}</td><td>${t.tp || '—'}</td><td>${esc(t.close)}</td><td>${t.exit.toFixed(t.dp || 5)}</td><td class="negative">${money(t.commission)}</td><td>${money(t.swap)}</td><td class="${t.gross >= 0 ? 'positive' : 'negative'}">${g ? `<b>${money(t.gross)}</b>` : money(t.gross)}</td><td class="${n >= 0 ? 'positive' : 'negative'}">${g ? money(n) : `<b>${money(n)}</b>`}</td><td>${sgPill(t)}</td><td><span class="dot ${jdone(t.id) ? '' : 'empty'}" title="${jdone(t.id) ? 'Journal started' : 'No journal yet'}"></span></td></tr>`;
 }
 function groupRow(g, cols, mx) {
-  const key = tblGroup + ':' + g.p.k, closed = tblClosed.has(key), s = sumsOf(g.rows), wr = s.n ? Math.round(s.w / s.n * 100) : 0;
+  const key = tblGroup + ':' + g.p.k, closed = !tblOpen.has(key), s = sumsOf(g.rows), wr = s.n ? Math.round(s.w / s.n * 100) : 0;
   return `<tr class="grp-row${closed ? ' closed' : ''}" data-grp="${esc(key)}"><td colspan="${cols}"><div class="grp-h"><button type="button" class="grp-t" aria-expanded="${!closed}">${icon('chevron-down', 14)}<b>${esc(g.p.label)}</b>${g.p.range ? `<small dir="auto">${esc(g.p.range)}</small>` : ''}</button>
 <span class="grp-c">${tx(`${s.n} position${s.n === 1 ? '' : 's'}`, `${s.n} پوزیشن`)}</span><span class="grp-c">${tx('Win rate', 'نرخ برد')} <b dir="ltr">${wr}%</b></span>
 <span class="grp-m"><span>${tx('Gross', 'ناخالص')}</span><b dir="ltr" class="${s.gross >= 0 ? 'positive' : 'negative'}">${money(s.gross)}</b></span><span class="grp-m"><span>${tx('Costs', 'هزینه‌ها')}</span><b dir="ltr" class="${s.costs >= 0 ? '' : 'negative'}">${money(s.costs)}</b></span><span class="grp-m net"><span>${tx('Net', 'خالص')}</span><b dir="ltr" class="${s.net >= 0 ? 'positive' : 'negative'}">${money(s.net)}</b></span>
@@ -73,9 +73,11 @@ function renderTable() {
   if (grouped) {
     const groups = groupPeriods(list, tblGroup, sort.key === 'open' ? sort.dir : -1);
     groups.forEach(g => sortRows(g.rows));
+    if (selected && selected !== lastSel) { const sg = groups.find(g => g.rows.some(t => t.id === selected)); if (sg) tblOpen.add(tblGroup + ':' + sg.p.k); }   // a newly selected position (Next, calendar...) opens its group
+    lastSel = selected;
     visible = groups.flatMap(g => g.rows);
     const mx = Math.max(0, ...groups.map(g => Math.abs(sumsOf(g.rows).pl)));
-    html = groups.map(g => groupRow(g, cols, mx) + (tblClosed.has(tblGroup + ':' + g.p.k) ? '' : g.rows.map(t => tradeRow(t, multi)).join(''))).join('');
+    html = groups.map(g => groupRow(g, cols, mx) + (!tblOpen.has(tblGroup + ':' + g.p.k) ? '' : g.rows.map(t => tradeRow(t, multi)).join(''))).join('');
     info = tx(`${groups.length} group${groups.length === 1 ? '' : 's'} · ${visible.length} positions`, `${groups.length} گروه · ${visible.length} پوزیشن`);
     page = 0;
   } else {
@@ -109,13 +111,13 @@ $('prevPage').onclick = () => { page--; renderTable(); }; $('nextPage').onclick 
 document.querySelectorAll('.trade-table th[data-sort]').forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; if (sort.key === k) sort.dir *= -1; else sort = { key: k, dir: 1 }; renderTable(); }));
 
 /* day / week / month groups */
-$('grpSeg').onclick = e => { const b = e.target.closest('[data-grp]'); if (!b) return; tblGroup = b.dataset.grp; try { localStorage.setItem(KGRP, tblGroup); } catch (x) { } tblClosed.clear(); page = 0; renderTable(); };
-$('dbSeg').onclick = e => { const b = e.target.closest('[data-db]'); if (!b) return; setDateBasis(b.dataset.db); tblClosed.clear(); renderTable(); renderInsights(); };
-$('grpOpenAll').onclick = () => { tblClosed.clear(); renderTable(); };
-$('grpCloseAll').onclick = () => { groupPeriods(filters(), tblGroup).forEach(g => tblClosed.add(tblGroup + ':' + g.p.k)); renderTable(); };
+$('grpSeg').onclick = e => { const b = e.target.closest('[data-grp]'); if (!b) return; tblGroup = b.dataset.grp; try { localStorage.setItem(KGRP, tblGroup); } catch (x) { } tblOpen.clear(); page = 0; renderTable(); };
+$('dbSeg').onclick = e => { const b = e.target.closest('[data-db]'); if (!b) return; setDateBasis(b.dataset.db); tblOpen.clear(); renderTable(); renderInsights(); };
+$('grpOpenAll').onclick = () => { groupPeriods(filters(), tblGroup).forEach(g => tblOpen.add(tblGroup + ':' + g.p.k)); renderTable(); };
+$('grpCloseAll').onclick = () => { tblOpen.clear(); renderTable(); };
 $('tradeRows').addEventListener('click', e => {
   const h = e.target.closest('tr.grp-row'); if (!h) return;
-  const k = h.dataset.grp; tblClosed.has(k) ? tblClosed.delete(k) : tblClosed.add(k); renderTable();
+  const k = h.dataset.grp; tblOpen.has(k) ? tblOpen.delete(k) : tblOpen.add(k); renderTable();
 });
 addEventListener('resize', () => { const w = document.querySelector('#tradeHistoryPanel .table-wrap'); if (w) w.style.setProperty('--tw', w.clientWidth + 'px'); });
 
