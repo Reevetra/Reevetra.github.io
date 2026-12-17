@@ -60,7 +60,7 @@
 .res-card h4{margin:0 0 6px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:flex;gap:7px;align-items:center;font-weight:700}.res-card h4 .i{color:var(--teal)}
 .res-card dl{margin:0}.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:12px}.res-row:last-child{border-bottom:0}
 .res-row dt{color:var(--muted)}.res-row dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.res-row dd.na{color:var(--muted);font-weight:400}
-.rep{color:var(--amber);margin-left:6px;font-size:9px;cursor:help}
+.rep{color:var(--amber);margin:0 6px;font-size:9px;cursor:help}
 .seg-tabs{display:inline-flex;background:var(--field);border:1px solid var(--border);border-radius:9px;padding:3px;gap:2px}
 .seg-tabs button{background:none;border:0;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:700;color:var(--muted)}.seg-tabs button.on{background:var(--teal2);color:#fff}
 .ins-list{padding:4px 16px 16px;display:grid;gap:9px}
