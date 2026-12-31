@@ -27,7 +27,7 @@ function editorToolbar(d) {
 ${b('bold', 'bold', 'Bold (Ctrl+B)')}${b('italic', 'italic', 'Italic (Ctrl+I)')}${b('underline', 'underline', 'Underline (Ctrl+U)')}${b('strikeThrough', 'strike', 'Strikethrough')}${sep}
 <label class="editor-color" title="Text color"><span>A</span><input type="color" data-editor-color value="#a89bff" aria-label="Text color"></label>
 <label class="editor-color" title="Highlight"><span>${icon('highlighter', 14)}</span><input type="color" data-editor-hilite value="#ffe27a" aria-label="Highlight color"></label>${sep}
-${b('insertUnorderedList', 'list', 'Bullet list')}${b('insertOrderedList', 'list-ordered', 'Numbered list')}${b('justifyLeft', 'align-left', 'Align left')}${b('justifyCenter', 'align-center', 'Align center')}${b('justifyRight', 'align-right', 'Align right')}${sep}
+${b('insertUnorderedList', 'list', 'Bullet list')}${b('insertOrderedList', 'list-ordered', 'Numbered list')}<span class="tb-align" dir="ltr">${b('justifyLeft', 'align-left', 'Align left')}${b('justifyCenter', 'align-center', 'Align center')}${b('justifyRight', 'align-right', 'Align right')}</span>${sep}
 ${b('createLink', 'link', 'Link (Ctrl+K)')}${b('undo', 'undo', 'Undo')}${b('redo', 'redo', 'Redo')}${b('removeFormat', 'eraser', 'Clear formatting')}</div>`;
 }
 const edBody = el => el.closest('[data-editor]')?.querySelector('[data-note]');

@@ -77,6 +77,7 @@
     const s = stratOf(t);
     return `<button type="button" class="sg-pill ${s ? '' : 'none'} ${cls}" data-sg-pick="${esc(t.id)}" aria-haspopup="menu" title="${esc(tx('Choose a strategy', 'انتخاب استراتژی'))}"${s ? ` style="--c:${esc(s.color)}"` : ''}>${dot(s ? s.color : '#8890b8')}<span class="${s ? 'sg-user' : ''}">${s ? esc(s.name) : tx('Assign', 'انتساب')}</span>${icon('chevron-down', 11)}</button>`;
   };
+  window.sgAssign = (id, sid) => assign([id], sid, true);
   window.sgPill = pill;
   window.sgJournal = t => { const el = $('jStrat'); if (el) el.innerHTML = pill(t, 'lg'); };
 

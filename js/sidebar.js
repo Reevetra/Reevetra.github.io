@@ -30,7 +30,7 @@
   side.className = 'sb'; side.id = 'sidebar';
   side.innerHTML = `<div class="sb-brand"><i>${svg('gem')}</i><strong>REEVETRA</strong></div>
 <nav class="sb-nav" aria-label="Main navigation"><i class="sb-pill" aria-hidden="true"></i>
-${item('dash', 'home', 'Dashboard')}${item('tradeHistoryPanel', 'list', 'Positions')}${item('strategyPanel', 'strat', 'Strategies')}${item('resultsPanel', 'pie', 'Performance')}${item('insightsPanel', 'trend', 'Insights')}${item('calendarPanel', 'cal', 'Calendar')}${item('journal', 'book', 'Trade journal')}${item('diaryPanel', 'note', 'Daily diary')}${item('goalsPanel', 'target', 'Goals')}${item('import', 'plus', 'New statement')}</nav>
+${item('dash', 'home', 'Dashboard')}${item('tradeHistoryPanel', 'list', 'Positions')}${item('strategyPanel', 'strat', 'Strategies')}${item('resultsPanel', 'pie', 'Performance')}${item('insightsPanel', 'trend', 'Insights')}${item('calendarPanel', 'cal', 'Calendar')}${item('journal', 'book', 'Trade journal')}${item('diaryPanel', 'note', 'Daily diary')}${item('goalsPanel', 'target', 'Goals')}${item('library', 'book', 'Journal library')}${item('import', 'plus', 'New statement')}</nav>
 <div class="sb-foot">${link('features.html', 'help', 'Help')}${link('https://github.com/Reevetra/Reevetra.github.io/issues', 'chat', 'Support')}${item('sync', 'cloud', 'Sync & account')}${item('fold', 'fold', 'Collapse', 'sb-fold')}</div>`;
 
   const tabs = d.createElement('nav');
@@ -58,6 +58,7 @@ ${item('dash', 'home', 'Dashboard')}${item('tradeHistoryPanel', 'list', 'Positio
 
   function go(id) {
     if (id === 'import') { $('importBtn').click(); return mark(id); }
+    if (id === 'library') return openLibrary();
     if (!allTrades.length) return notify('No statement loaded');
     if (uploadOpen) $('backDash').click();
     if (id === 'journal') {

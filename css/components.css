@@ -90,3 +90,5 @@ b,strong,th,h1,h2,h3,h4{font-weight:700}.sub,.muted{font-weight:400}.editor-body
 .cal-d b i{font-style:normal}.cal-d b .cc{display:none}
 @media(max-width:760px){.cal-d b .cc{display:inline}.cal-d{overflow:hidden}.cal-d b{overflow:hidden;text-overflow:clip;white-space:nowrap}}
 html[lang=fa] .editor-body:empty:before{content:attr(data-placeholder-fa);display:block;direction:rtl;text-align:right}
+
+.editor-toolbar .tb-align{display:inline-flex;gap:6px;flex:0 0 auto}
